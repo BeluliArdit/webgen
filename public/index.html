@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebGen AI — Build SEO-Ready Websites That Grow Your Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e02020;
+    --red-dark: #b81818;
+    --red-light: #ff3333;
+    --white: #ffffff;
+    --off-white: #f8f8f8;
+    --light: #f2f2f2;
+    --border: #e5e5e5;
+    --text: #111111;
+    --muted: #777777;
+    --dark: #1a1a1a;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  body.editor-open { overflow: hidden; }
+
+  .view { display: none; opacity: 0; transition: opacity 0.3s ease; }
+  .view.active { display: block; opacity: 1; }
+  #view-editor.active { display: flex; }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+  }
+  header.header-onboarding {
+    background: var(--dark);
+    border-bottom-color: rgba(255,255,255,0.08);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--red);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.9rem;
+  }
+  .logo span { color: var(--red); }
+  header.header-onboarding .logo { color: white; }
+
+  .header-nav { display: flex; align-items: center; gap: 32px; }
+  .header-nav a {
+    font-size: 0.875rem; font-weight: 500; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .header-nav a:hover { color: var(--text); }
+
+  .header-actions { display: flex; gap: 10px; align-items: center; }
+
+  .btn {
+    font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.875rem;
+    padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer;
+    transition: all 0.2s; text-decoration: none; display: inline-flex;
+    align-items: center; gap: 6px;
+  }
+  .btn-primary { background: var(--red); color: white; }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-outline { background: white; color: var(--text); border: 1.5px solid var(--border); }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+  .btn-white { background: white; color: var(--red); font-weight: 700; }
+  .btn-white:hover { background: var(--off-white); }
+  .btn-lg { padding: 14px 32px; font-size: 1rem; border-radius: 10px; }
+
+  /* ── LANDING: HERO ── */
+  .l-hero {
+    background: var(--dark); color: white;
+    padding: 100px 40px 80px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .l-hero::before {
+    content: ''; position: absolute;
+    top: -150px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(224,32,32,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .l-hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(224,32,32,0.15); border: 1px solid rgba(224,32,32,0.3);
+    color: #ff6b6b; font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 28px;
+  }
+  .l-hero h1 {
+    font-size: clamp(2.5rem, 5vw, 3.8rem); font-weight: 800;
+    line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px;
+    max-width: 800px; margin-left: auto; margin-right: auto;
+  }
+  .l-hero h1 span { color: var(--red-light); }
+  .l-hero p {
+    font-size: 1.1rem; color: rgba(255,255,255,0.6);
+    max-width: 560px; margin: 0 auto 40px; line-height: 1.7; font-weight: 300;
+  }
+  .l-hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 60px; }
+
+  .hero-mockup {
+    max-width: 700px; margin: 0 auto; background: #2a2a2a;
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+  }
+  .mockup-bar {
+    background: #333; padding: 10px 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mockup-dot:nth-child(1) { background: #ff5f57; }
+  .mockup-dot:nth-child(2) { background: #febc2e; }
+  .mockup-dot:nth-child(3) { background: #28c840; }
+  .mockup-url {
+    flex: 1; margin-left: 10px; background: #444; border-radius: 4px;
+    padding: 4px 12px; font-size: 0.65rem; font-family: 'DM Mono', monospace;
+    color: rgba(255,255,255,0.4);
+  }
+  .mockup-body {
+    height: 240px; background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+    display: flex; flex-direction: column; padding: 24px; gap: 12px;
+  }
+  .mockup-line { height: 8px; border-radius: 4px; background: rgba(224,32,32,0.25); }
+  .mockup-line:nth-child(1) { width: 60%; }
+  .mockup-line:nth-child(2) { width: 80%; background: rgba(255,255,255,0.08); }
+  .mockup-line:nth-child(3) { width: 45%; background: rgba(255,255,255,0.06); }
+  .mockup-block {
+    flex: 1; margin-top: 12px; border-radius: 8px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ── SOCIAL PROOF ── */
+  .l-proof {
+    padding: 32px 40px; border-bottom: 1px solid var(--border); text-align: center;
+  }
+  .l-proof p { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; font-weight: 500; letter-spacing: 0.5px; }
+  .proof-pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .proof-pill {
+    background: var(--light); padding: 6px 16px; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 600; color: var(--muted);
+  }
+
+  /* ── FEATURES GRID ── */
+  .l-features { padding: 80px 40px; }
+  .l-section-header { text-align: center; margin-bottom: 56px; }
+  .l-section-tag {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 12px;
+  }
+  .l-section-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800;
+    letter-spacing: -0.5px; line-height: 1.1; margin-bottom: 12px;
+  }
+  .l-section-sub { font-size: 0.95rem; color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.7; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px; max-width: 1000px; margin: 0 auto;
+  }
+  .feature-card {
+    border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 32px 24px; transition: all 0.25s; background: white;
+  }
+  .feature-card:hover {
+    border-color: var(--red); box-shadow: 0 12px 40px rgba(224,32,32,0.08);
+    transform: translateY(-3px);
+  }
+  .feature-icon {
+    width: 44px; height: 44px; background: rgba(224,32,32,0.08);
+    border-radius: 10px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.2rem; margin-bottom: 16px;
+  }
+  .feature-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+  .feature-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── HOW IT WORKS ── */
+  .l-how { background: var(--dark); color: white; padding: 80px 40px; }
+  .l-how .l-section-title { color: white; }
+  .how-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 40px; max-width: 900px; margin: 48px auto 0;
+  }
+  .how-step { text-align: center; }
+  .how-num {
+    width: 48px; height: 48px; background: var(--red); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 800; margin: 0 auto 16px;
+  }
+  .how-step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .how-step p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.65; font-weight: 300; }
+
+  /* ── SHOWCASES ── */
+  .l-showcase {
+    padding: 80px 40px; display: flex; gap: 60px;
+    align-items: center; max-width: 1000px; margin: 0 auto;
+  }
+  .l-showcase.reverse { flex-direction: row-reverse; }
+  .showcase-text { flex: 1; }
+  .showcase-text h3 {
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem); font-weight: 800;
+    letter-spacing: -0.5px; margin-bottom: 14px;
+  }
+  .showcase-text p { font-size: 0.92rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+  .showcase-visual {
+    flex: 1; aspect-ratio: 4/3; background: var(--light);
+    border-radius: 16px; border: 1.5px solid var(--border);
+    overflow: hidden; position: relative;
+  }
+  .sv-blog { padding: 20px; display: flex; flex-direction: column; gap: 10px; height: 100%; }
+  .sv-blog-bar { display: flex; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .sv-blog-tab { padding: 4px 12px; border-radius: 4px; font-size: 0.6rem; font-weight: 600; background: var(--red); color: white; }
+  .sv-blog-tab:last-child { background: var(--light); color: var(--muted); }
+  .sv-blog-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+  .sv-blog-line { height: 6px; border-radius: 3px; background: var(--border); }
+  .sv-blog-line:nth-child(1) { width: 75%; background: var(--text); height: 10px; border-radius: 4px; }
+  .sv-blog-line:nth-child(2) { width: 90%; }
+  .sv-blog-line:nth-child(3) { width: 85%; }
+  .sv-blog-line:nth-child(4) { width: 60%; }
+  .sv-blog-line:nth-child(5) { width: 95%; margin-top: 8px; }
+  .sv-blog-line:nth-child(6) { width: 80%; }
+
+  .sv-analytics { padding: 20px; display: flex; flex-direction: column; gap: 12px; height: 100%; }
+  .sv-analytics-header { display: flex; justify-content: space-between; align-items: center; }
+  .sv-analytics-title { font-size: 0.65rem; font-weight: 700; color: var(--text); }
+  .sv-analytics-badge { font-size: 0.55rem; background: rgba(40,200,64,0.1); color: #28c840; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+  .sv-chart { flex: 1; display: flex; align-items: flex-end; gap: 6px; padding-top: 8px; }
+  .sv-bar { flex: 1; background: rgba(224,32,32,0.15); border-radius: 3px 3px 0 0; min-height: 10px; }
+  .sv-bar:nth-child(1) { height: 40%; }
+  .sv-bar:nth-child(2) { height: 55%; }
+  .sv-bar:nth-child(3) { height: 35%; }
+  .sv-bar:nth-child(4) { height: 70%; }
+  .sv-bar:nth-child(5) { height: 85%; background: var(--red); }
+  .sv-bar:nth-child(6) { height: 60%; }
+  .sv-bar:nth-child(7) { height: 90%; background: var(--red); }
+  .sv-bar:nth-child(8) { height: 50%; }
+
+  /* ── TEMPLATE STRIP ── */
+  .l-templates {
+    padding: 60px 40px; background: var(--off-white);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .template-strip {
+    display: flex; gap: 16px; overflow-x: auto;
+    padding-bottom: 12px; scroll-snap-type: x mandatory;
+  }
+  .template-strip::-webkit-scrollbar { height: 4px; }
+  .template-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .strip-card {
+    flex-shrink: 0; width: 220px; border: 1.5px solid var(--border);
+    border-radius: 12px; overflow: hidden; background: white;
+    cursor: pointer; transition: all 0.25s; scroll-snap-align: start;
+  }
+  .strip-card:hover { border-color: var(--red); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .strip-preview { height: 130px; overflow: hidden; background: #f5f5f5; position: relative; }
+  .strip-preview iframe {
+    width: 200%; height: 200%; border: none;
+    transform: scale(0.5); transform-origin: top left; pointer-events: none;
+  }
+  .strip-info { padding: 12px 14px; }
+  .strip-cat { font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--red); margin-bottom: 2px; }
+  .strip-name { font-size: 0.82rem; font-weight: 700; }
+
+  /* ── CTA BAND ── */
+  .l-cta { background: var(--red); padding: 64px 40px; text-align: center; color: white; }
+  .l-cta h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .l-cta p { font-size: 1rem; color: rgba(255,255,255,0.75); margin-bottom: 28px; }
+
+  /* ── FOOTER ── */
+  .l-footer { background: var(--dark); color: white; padding: 60px 40px 32px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+  .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.7; margin-top: 12px; }
+  .footer-col h4 { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.6); text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--red); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px;
+    display: flex; justify-content: space-between;
+    font-size: 0.78rem; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── ONBOARDING ── */
+  #view-onboarding { min-height: calc(100vh - 64px); background: var(--dark); color: white; }
+  .ob-screen { display: none; }
+  .ob-screen.active { display: block; }
+
+  .ob-categories { max-width: 900px; margin: 0 auto; padding: 60px 40px; text-align: center; }
+  .ob-categories h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 8px; }
+  .ob-categories > p { font-size: 0.95rem; color: rgba(255,255,255,0.5); margin-bottom: 40px; }
+  .category-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px; text-align: center;
+  }
+  .cat-card {
+    background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 28px 16px; cursor: pointer; transition: all 0.25s;
+  }
+  .cat-card:hover { border-color: var(--red); background: rgba(224,32,32,0.08); transform: translateY(-2px); }
+  .cat-card .emoji { font-size: 2rem; margin-bottom: 10px; display: block; }
+  .cat-card h3 { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+  .cat-card p { font-size: 0.72rem; color: rgba(255,255,255,0.4); line-height: 1.4; }
+
+  .ob-details { max-width: 500px; margin: 0 auto; padding: 80px 40px; text-align: center; }
+  .ob-details h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+  .ob-details > p { font-size: 0.9rem; color: rgba(255,255,255,0.5); margin-bottom: 36px; }
+  .ob-field {
+    width: 100%; padding: 14px 18px; border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 10px; background: rgba(255,255,255,0.06); color: white;
+    font-family: 'Outfit', sans-serif; font-size: 0.92rem;
+    outline: none; margin-bottom: 14px; transition: border-color 0.2s;
+  }
+  .ob-field::placeholder { color: rgba(255,255,255,0.3); }
+  .ob-field:focus { border-color: var(--red); }
+  .ob-btn-group { display: flex; gap: 12px; margin-top: 24px; justify-content: center; }
+
+  .ob-generating {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; min-height: calc(100vh - 64px); padding: 40px; text-align: center;
+  }
+  .gen-spinner {
+    width: 56px; height: 56px; border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: var(--red); border-radius: 50%;
+    animation: spin 0.8s linear infinite; margin-bottom: 32px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .gen-status { font-size: 1rem; font-weight: 500; margin-bottom: 32px; min-height: 1.5em; color: rgba(255,255,255,0.8); }
+  .gen-progress-track { width: 320px; max-width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+  .gen-progress-fill { height: 100%; width: 0%; background: var(--red); border-radius: 3px; transition: width 0.3s ease; }
+
+  /* ── EDITOR ── */
+  #view-editor { flex-direction: column; height: 100vh; background: white; }
+  .editor-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; height: 56px; border-bottom: 1px solid var(--border);
+    background: white; flex-shrink: 0;
+  }
+  .editor-toolbar-left { display: flex; align-items: center; gap: 12px; }
+  .editor-back {
+    width: 32px; height: 32px; border-radius: 6px;
+    border: 1.5px solid var(--border); background: white; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; transition: all 0.2s; color: var(--muted);
+  }
+  .editor-back:hover { border-color: var(--red); color: var(--red); }
+  .editor-template-name { font-size: 0.9rem; font-weight: 700; }
+  .editor-template-cat { font-size: 0.72rem; color: var(--muted); margin-left: 4px; }
+
+  .editor-body { display: grid; grid-template-columns: 320px 1fr; flex: 1; overflow: hidden; }
+
+  .ai-panel {
+    border-right: 1px solid var(--border); display: flex;
+    flex-direction: column; background: var(--off-white); overflow: hidden;
+  }
+  .ai-panel-header { padding: 20px; border-bottom: 1px solid var(--border); background: white; }
+  .ai-panel-header h3 { font-size: 0.875rem; font-weight: 700; margin-bottom: 4px; }
+  .ai-panel-header p { font-size: 0.75rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  .ai-messages {
+    flex: 1; overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth;
+  }
+  .ai-messages::-webkit-scrollbar { width: 4px; }
+  .ai-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .ai-msg { display: flex; gap: 8px; animation: msgIn 0.25s ease; }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .ai-msg.user { flex-direction: row-reverse; }
+  .ai-msg-avatar {
+    width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700;
+  }
+  .ai-msg.bot .ai-msg-avatar { background: var(--red); color: white; }
+  .ai-msg.user .ai-msg-avatar { background: var(--dark); color: white; }
+  .ai-msg-bubble {
+    max-width: 230px; padding: 10px 13px; border-radius: 11px;
+    font-size: 0.8rem; line-height: 1.6;
+    font-family: 'DM Mono', monospace; font-weight: 300;
+  }
+  .ai-msg.bot .ai-msg-bubble { background: white; border: 1px solid var(--border); border-bottom-left-radius: 3px; }
+  .ai-msg.user .ai-msg-bubble { background: var(--red); color: white; border-bottom-right-radius: 3px; }
+
+  .ai-typing { display: none; gap: 8px; align-items: center; }
+  .ai-typing.show { display: flex; }
+  .typing-dots { background: white; border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px; display: flex; gap: 3px; }
+  .typing-dots span { width: 5px; height: 5px; background: var(--muted); border-radius: 50%; animation: td 1.2s ease-in-out infinite; }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes td { 0%,100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(-3px); opacity: 1; } }
+
+  .quick-edits { padding: 14px 16px; border-top: 1px solid var(--border); background: white; flex-shrink: 0; }
+  .quick-edits-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px; }
+  .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .quick-chip {
+    font-size: 0.68rem; font-family: 'DM Mono', monospace;
+    padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px;
+    color: var(--text); cursor: pointer; background: var(--off-white);
+    transition: all 0.2s; font-weight: 400;
+  }
+  .quick-chip:hover { border-color: var(--red); color: var(--red); background: rgba(224,32,32,0.04); }
+
+  .ai-input-area { padding: 14px; border-top: 1px solid var(--border); background: white; flex-shrink: 0; }
+  .ai-input-box {
+    display: flex; gap: 8px; background: var(--off-white);
+    border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 8px 10px; transition: border-color 0.2s;
+  }
+  .ai-input-box:focus-within { border-color: var(--red); }
+  .ai-input {
+    flex: 1; background: none; border: none; outline: none;
+    font-family: 'DM Mono', monospace; font-size: 0.78rem;
+    color: var(--text); resize: none; max-height: 80px; line-height: 1.5;
+  }
+  .ai-input::placeholder { color: var(--muted); }
+  .ai-send {
+    width: 30px; height: 30px; background: var(--red); border: none;
+    border-radius: 7px; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; align-self: flex-end;
+    transition: all 0.2s; flex-shrink: 0;
+  }
+  .ai-send:hover { background: var(--red-dark); transform: scale(1.05); }
+  .ai-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .ai-send svg { width: 13px; height: 13px; fill: white; }
+
+  .editor-preview { display: flex; flex-direction: column; overflow: hidden; background: #f0f0f0; }
+  .preview-bar {
+    display: flex; align-items: center; gap: 12px; padding: 0 20px;
+    height: 48px; background: white; border-bottom: 1px solid var(--border); flex-shrink: 0;
+  }
+  .preview-dots { display: flex; gap: 5px; }
+  .preview-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .preview-dot:nth-child(1) { background: #ff5f57; }
+  .preview-dot:nth-child(2) { background: #febc2e; }
+  .preview-dot:nth-child(3) { background: #28c840; }
+  .preview-url {
+    flex: 1; background: var(--off-white); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 12px; font-size: 0.72rem;
+    font-family: 'DM Mono', monospace; color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .lock-icon { color: #28c840; font-size: 0.6rem; }
+  .preview-tabs { display: flex; gap: 6px; }
+  .ptab {
+    font-size: 0.68rem; font-weight: 600; font-family: 'Outfit', sans-serif;
+    padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border);
+    background: white; color: var(--muted); cursor: pointer; transition: all 0.2s;
+  }
+  .ptab.active { background: var(--red); border-color: var(--red); color: white; }
+  .ptab:hover:not(.active) { border-color: var(--red); color: var(--red); }
+
+  .preview-wrap { flex: 1; position: relative; overflow: hidden; }
+  #editorIframe { width: 100%; height: 100%; border: none; background: white; }
+  .code-view {
+    position: absolute; inset: 0; background: #1e1e1e;
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    line-height: 1.7; color: #d4d4d4; padding: 24px; overflow: auto; display: none;
+  }
+  .code-view.show { display: block; }
+  .code-view::-webkit-scrollbar { width: 6px; }
+  .code-view::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+  .building-veil {
+    position: absolute; inset: 0; background: rgba(255,255,255,0.95);
+    display: none; flex-direction: column; align-items: center;
+    justify-content: center; gap: 16px; z-index: 20;
+  }
+  .building-veil.show { display: flex; }
+  .build-ring {
+    width: 44px; height: 44px; border: 2px solid var(--border);
+    border-top-color: var(--red); border-radius: 50%; animation: spin 0.75s linear infinite;
+  }
+  .build-label { font-size: 0.82rem; color: var(--muted); font-family: 'DM Mono', monospace; animation: blink 1.2s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .editor-status {
+    height: 26px; background: white; border-top: 1px solid var(--border);
+    display: flex; align-items: center; padding: 0 20px; gap: 16px;
+    font-size: 0.62rem; font-family: 'DM Mono', monospace;
+    color: var(--muted); flex-shrink: 0;
+  }
+  .status-dot { width: 5px; height: 5px; border-radius: 50%; background: #28c840; }
+  .status-dot.busy { background: var(--red); animation: blink 1s ease-in-out infinite; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .editor-body { grid-template-columns: 1fr; }
+    .ai-panel { max-height: 40vh; border-right: none; border-bottom: 1px solid var(--border); }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .how-grid { grid-template-columns: 1fr; }
+    .l-showcase, .l-showcase.reverse { flex-direction: column; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    header { padding: 0 20px; }
+    .header-nav { display: none; }
+    .category-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .l-hero { padding: 60px 20px 50px; }
+  }
+  @media (max-width: 480px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="mainHeader">
+  <a class="logo" onclick="navigateTo('landing')">
+    <div class="logo-mark">W</div>
+    Web<span>Gen</span>
+  </a>
+  <nav class="header-nav" id="headerNav">
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+    <a href="#templates">Templates</a>
+  </nav>
+  <div class="header-actions" id="headerActions">
+    <button class="btn btn-primary" onclick="navigateTo('onboarding')">Get Started Free</button>
+  </div>
+</header>
+
+<!-- VIEW: LANDING -->
+<div id="view-landing" class="view active">
+  <section class="l-hero">
+    <div class="l-hero-badge">&#10022; AI-Powered Website Builder</div>
+    <h1>Build SEO-Ready Websites<br><span>That Grow Your Business.</span></h1>
+    <p>Tell us about your business and our AI builds a stunning, SEO-optimized website in seconds. No coding, no design skills needed.</p>
+    <div class="l-hero-actions">
+      <button class="btn btn-primary btn-lg" onclick="navigateTo('onboarding')">Get Started Free &rarr;</button>
+      <button class="btn btn-lg" style="background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.2)" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+    </div>
+    <div class="hero-mockup">
+      <div class="mockup-bar">
+        <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+        <div class="mockup-url">yourwebsite.com</div>
+      </div>
+      <div class="mockup-body">
+        <div class="mockup-line"></div><div class="mockup-line"></div><div class="mockup-line"></div>
+        <div class="mockup-block"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-proof">
+    <p>Trusted by 500+ businesses worldwide</p>
+    <div class="proof-pills">
+      <span class="proof-pill">Apex Studio</span><span class="proof-pill">NovaTech</span>
+      <span class="proof-pill">BrightPath</span><span class="proof-pill">Meridian Co</span>
+      <span class="proof-pill">Vertex Labs</span><span class="proof-pill">Ironclad</span>
+    </div>
+  </div>
+
+  <section class="l-features" id="features">
+    <div class="l-section-header">
+      <div class="l-section-tag">Features</div>
+      <h2 class="l-section-title">Everything You Need to Succeed Online</h2>
+      <p class="l-section-sub">From website creation to content and analytics, WebGen has you covered.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">&#9889;</div><h3>AI-Powered SEO Websites</h3><p>Websites built with SEO best practices baked in from day one. Meta tags, structure, speed.</p></div>
+      <div class="feature-card"><div class="feature-icon">&#9997;&#65039;</div><h3>AI Blog &amp; Content Writer</h3><p>Generate engaging blog posts, landing page copy, and product descriptions with a single prompt.</p></div>
+      <div class="feature-card"><div class="feature-icon">&#128236;</div><h3>Contact Forms &amp; Lead Capture</h3><p>Built-in forms that capture leads and send notifications. No third-party tools needed.</p></div>
+      <div class="feature-card"><div class="feature-icon">&#128205;</div><h3>Google Business Integration</h3><p>Connect your Google Business Profile to boost local SEO and show up in local searches.</p></div>
+      <div class="feature-card"><div class="feature-icon">&#128202;</div><h3>Analytics Dashboard</h3><p>Track visitors, conversions, and engagement from a simple, beautiful dashboard.</p></div>
+      <div class="feature-card"><div class="feature-icon">&#128196;</div><h3>Multi-Page Sites</h3><p>Create full multi-page websites with navigation, about pages, services, blog, and more.</p></div>
+    </div>
+  </section>
+
+  <section class="l-how" id="how">
+    <div class="l-section-header">
+      <div class="l-section-tag" style="color:#ff6b6b">How It Works</div>
+      <h2 class="l-section-title">Three Steps to Your Website</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-step"><div class="how-num">1</div><h3>Tell Us Your Business</h3><p>Pick your industry and tell us about your business. That's all we need to get started.</p></div>
+      <div class="how-step"><div class="how-num">2</div><h3>AI Builds Your Site</h3><p>Our AI designs a complete, SEO-ready website tailored to your business in seconds.</p></div>
+      <div class="how-step"><div class="how-num">3</div><h3>Customize &amp; Launch</h3><p>Use the AI editor to tweak anything — then download and publish anywhere.</p></div>
+    </div>
+  </section>
+
+  <div class="l-showcase">
+    <div class="showcase-text">
+      <div class="l-section-tag">AI Content Writer</div>
+      <h3>Blog Posts That Write Themselves</h3>
+      <p>Our AI content writer generates SEO-optimized blog posts, product descriptions, and landing page copy. Just describe what you need.</p>
+      <button class="btn btn-primary" onclick="navigateTo('onboarding')">Try It Free &rarr;</button>
+    </div>
+    <div class="showcase-visual">
+      <div class="sv-blog">
+        <div class="sv-blog-bar"><div class="sv-blog-tab">Write</div><div class="sv-blog-tab">Preview</div></div>
+        <div class="sv-blog-lines">
+          <div class="sv-blog-line"></div><div class="sv-blog-line"></div><div class="sv-blog-line"></div>
+          <div class="sv-blog-line"></div><div class="sv-blog-line"></div><div class="sv-blog-line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="l-showcase reverse">
+    <div class="showcase-text">
+      <div class="l-section-tag">Analytics Dashboard</div>
+      <h3>Know Exactly What's Working</h3>
+      <p>Track every visitor, click, and conversion with our built-in analytics. See what pages perform best and where your traffic comes from.</p>
+      <button class="btn btn-primary" onclick="navigateTo('onboarding')">Get Started &rarr;</button>
+    </div>
+    <div class="showcase-visual">
+      <div class="sv-analytics">
+        <div class="sv-analytics-header">
+          <div class="sv-analytics-title">Monthly Visitors</div>
+          <div class="sv-analytics-badge">+24%</div>
+        </div>
+        <div class="sv-chart">
+          <div class="sv-bar"></div><div class="sv-bar"></div><div class="sv-bar"></div><div class="sv-bar"></div>
+          <div class="sv-bar"></div><div class="sv-bar"></div><div class="sv-bar"></div><div class="sv-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="l-templates" id="templates">
+    <div class="l-section-header" style="margin-bottom:28px">
+      <div class="l-section-tag">Templates</div>
+      <h2 class="l-section-title">Start With a Professional Template</h2>
+      <p class="l-section-sub">10 industry-specific designs, each fully customizable with AI.</p>
+    </div>
+    <div class="template-strip" id="templateStrip"></div>
+  </section>
+
+  <section class="l-cta">
+    <h2>Start Building Your Website Today</h2>
+    <p>Join 500+ businesses already using WebGen AI.</p>
+    <button class="btn btn-white btn-lg" onclick="navigateTo('onboarding')">Get Started Free &rarr;</button>
+  </section>
+
+  <footer class="l-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:white;font-size:1rem">
+          <div class="logo-mark" style="width:24px;height:24px;font-size:0.7rem">W</div>
+          Web<span>Gen</span>
+        </div>
+        <p>AI-powered website builder for businesses that want to grow online. No coding required.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><a href="#features">Features</a><a href="#templates">Templates</a><a href="#how">How It Works</a><a href="#">Pricing</a></div>
+      <div class="footer-col"><h4>Resources</h4><a href="#">Blog</a><a href="#">Help Center</a><a href="#">API Docs</a><a href="#">Changelog</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a><a href="#">Privacy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 WebGen AI. All rights reserved.</span>
+      <span>Privacy &middot; Terms &middot; Security</span>
+    </div>
+  </footer>
+</div>
+
+<!-- VIEW: ONBOARDING -->
+<div id="view-onboarding" class="view">
+  <div class="ob-screen active" id="obCategories">
+    <div class="ob-categories">
+      <h2>What type of website do you need?</h2>
+      <p>Pick your industry and we'll build a tailored website for you.</p>
+      <div class="category-grid" id="categoryGrid"></div>
+    </div>
+  </div>
+  <div class="ob-screen" id="obDetails">
+    <div class="ob-details">
+      <h2>Tell us about your business</h2>
+      <p>This helps our AI create more relevant content. You can skip this.</p>
+      <input class="ob-field" type="text" id="bizName" placeholder="Business name (e.g., Apex Studio)">
+      <input class="ob-field" type="text" id="bizDesc" placeholder="One-line description (e.g., Creative design agency in NYC)">
+      <div class="ob-btn-group">
+        <button class="btn btn-primary btn-lg" onclick="startGeneration()">Build My Website &rarr;</button>
+        <button class="btn btn-lg" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.15)" onclick="startGeneration()">Skip</button>
+      </div>
+    </div>
+  </div>
+  <div class="ob-screen" id="obGenerating">
+    <div class="ob-generating">
+      <div class="gen-spinner"></div>
+      <div class="gen-status" id="genStatus">Analyzing your industry...</div>
+      <div class="gen-progress-track">
+        <div class="gen-progress-fill" id="genProgress"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW: EDITOR -->
+<div id="view-editor" class="view">
+  <div class="editor-toolbar">
+    <div class="editor-toolbar-left">
+      <button class="editor-back" onclick="navigateTo('landing')" title="Back to home">&larr;</button>
+      <span class="editor-template-name" id="editorTemplateName">Template</span>
+      <span class="editor-template-cat" id="editorTemplateCat"></span>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-outline" onclick="downloadCurrent()">&#11015; Download</button>
+    </div>
+  </div>
+  <div class="editor-body">
+    <div class="ai-panel">
+      <div class="ai-panel-header"><h3>AI Editor</h3><p>// Tell me what to change</p></div>
+      <div class="ai-messages" id="aiMessages">
+        <div class="ai-msg bot">
+          <div class="ai-msg-avatar">AI</div>
+          <div class="ai-msg-bubble">Template loaded! Tell me what you'd like to change.</div>
+        </div>
+      </div>
+      <div class="ai-typing" id="aiTyping">
+        <div class="ai-msg-avatar" style="width:28px;height:28px;border-radius:7px;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0">AI</div>
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="quick-edits">
+        <div class="quick-edits-label">Quick Edits</div>
+        <div class="quick-chips">
+          <button class="quick-chip" onclick="quickEdit('Change the color scheme to dark mode')">Dark mode</button>
+          <button class="quick-chip" onclick="quickEdit('Make the fonts bigger and bolder')">Bigger fonts</button>
+          <button class="quick-chip" onclick="quickEdit('Add a contact form section')">Add contact form</button>
+          <button class="quick-chip" onclick="quickEdit('Make it more minimal and clean')">More minimal</button>
+          <button class="quick-chip" onclick="quickEdit('Add more animations and effects')">More animations</button>
+          <button class="quick-chip" onclick="quickEdit('Change the color scheme to blue and white')">Blue theme</button>
+          <button class="quick-chip" onclick="quickEdit('Add a pricing section')">Add pricing</button>
+          <button class="quick-chip" onclick="quickEdit('Make the design more luxurious and premium')">Luxury feel</button>
+        </div>
+      </div>
+      <div class="ai-input-area">
+        <div class="ai-input-box">
+          <textarea class="ai-input" id="aiInput" placeholder="Describe your change..." rows="1" onkeydown="handleAiKey(event)" oninput="autoResize(this)"></textarea>
+          <button class="ai-send" id="aiSendBtn" onclick="sendEdit()">
+            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="editor-preview">
+      <div class="preview-bar">
+        <div class="preview-dots"><div class="preview-dot"></div><div class="preview-dot"></div><div class="preview-dot"></div></div>
+        <div class="preview-url"><span class="lock-icon">&#128274;</span><span id="previewUrl">webgen.ai/preview</span></div>
+        <div class="preview-tabs">
+          <button class="ptab active" id="ptabPreview" onclick="switchPTab('preview')">Preview</button>
+          <button class="ptab" id="ptabCode" onclick="switchPTab('code')">Code</button>
+        </div>
+      </div>
+      <div class="preview-wrap">
+        <iframe id="editorIframe"></iframe>
+        <div class="code-view" id="codeView"><pre id="codeViewContent"></pre></div>
+        <div class="building-veil" id="buildingVeil">
+          <div class="build-ring"></div>
+          <div class="build-label">Updating your website...</div>
+        </div>
+      </div>
+      <div class="editor-status">
+        <div class="status-dot" id="editorStatusDot"></div>
+        <span id="editorStatusText">Ready to edit</span>
+        <span id="editorLinesText"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// TEMPLATES DATA
+// ─────────────────────────────────────────────
+const templates = [
+  {
+    id: 'agency',
+    name: 'Creative Agency',
+    category: 'Business',
+    desc: 'Bold agency site with portfolio, services, and team sections.',
+    tags: ['Portfolio', 'Services', 'Team'],
+    html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apex Creative Agency</title><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#0d0d0d;color:#f5f5f5}nav{position:fixed;top:0;left:0;right:0;padding:24px 60px;display:flex;justify-content:space-between;align-items:center;z-index:100;background:rgba(13,13,13,0.9);backdrop-filter:blur(10px)}.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:3px;color:#e02020}.nav-links{display:flex;gap:36px;list-style:none}.nav-links a{color:rgba(245,245,245,0.6);text-decoration:none;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s}.nav-links a:hover{color:#e02020}.hero{min-height:100vh;display:flex;align-items:center;padding:120px 60px 80px;position:relative;overflow:hidden}.hero-bg{position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(224,32,32,0.12) 0%,transparent 65%);pointer-events:none}.hero-content{max-width:700px}.hero-tag{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:#e02020;margin-bottom:24px}.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,10vw,130px);line-height:0.9;letter-spacing:-1px;margin-bottom:32px}.hero h1 span{color:#e02020}.hero p{font-size:1.1rem;color:rgba(245,245,245,0.55);max-width:480px;line-height:1.75;font-weight:300;margin-bottom:48px}.hero-btns{display:flex;gap:16px}.btn{display:inline-block;padding:16px 36px;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:all 0.25s}.btn-red{background:#e02020;color:white}.btn-red:hover{background:#c01818;transform:translateY(-2px)}.btn-ghost{background:none;color:#f5f5f5;border:1px solid rgba(245,245,245,0.2)}.btn-ghost:hover{border-color:#e02020;color:#e02020}.services{padding:120px 60px;background:#111}.section-label{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:#e02020;margin-bottom:16px}.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,72px);line-height:1;margin-bottom:64px}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,0.06)}.service-card{background:#111;padding:48px 36px;transition:background 0.3s}.service-card:hover{background:#161616}.service-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:rgba(224,32,32,0.15);line-height:1;margin-bottom:24px;transition:color 0.3s}.service-card:hover .service-num{color:rgba(224,32,32,0.35)}.service-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;margin-bottom:14px}.service-desc{font-size:0.88rem;color:rgba(245,245,245,0.5);line-height:1.75;font-weight:300}.works{padding:120px 60px}.works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:64px}.work-item{aspect-ratio:16/9;background:linear-gradient(135deg,#1a1a1a,#222);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;color:rgba(245,245,245,0.2);position:relative;overflow:hidden;transition:transform 0.3s}.work-item:hover{transform:scale(1.02)}.work-item::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(224,32,32,0.08),transparent);opacity:0;transition:opacity 0.3s}.work-item:hover::before{opacity:1}.cta-band{background:#e02020;padding:80px 60px;display:flex;justify-content:space-between;align-items:center}.cta-band h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,4vw,60px);line-height:1}.btn-dark{background:#0d0d0d;color:#f5f5f5;padding:16px 36px;font-size:0.82rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s}.btn-dark:hover{background:#1a1a1a}footer{padding:48px 60px;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:rgba(245,245,245,0.3)}.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;color:#e02020}</style></head><body><nav><div class="nav-logo">APEX</div><ul class="nav-links"><li><a href="#">Work</a></li><li><a href="#">Services</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></nav><section class="hero"><div class="hero-bg"></div><div class="hero-content"><p class="hero-tag">Creative Agency · Est. 2020</p><h1>We Build<br><span>Bold</span><br>Brands.</h1><p>Strategy, design, and digital experiences that make people stop scrolling and start caring.</p><div class="hero-btns"><a href="#" class="btn btn-red">View Our Work</a><a href="#" class="btn btn-ghost">Get In Touch</a></div></div></section><section class="services"><p class="section-label">What We Do</p><h2 class="section-title">OUR SERVICES</h2><div class="services-grid"><div class="service-card"><div class="service-num">01</div><h3 class="service-name">Brand Strategy</h3><p class="service-desc">We define your brand's voice, vision, and visual identity from the ground up.</p></div><div class="service-card"><div class="service-num">02</div><h3 class="service-name">Web Design</h3><p class="service-desc">Websites that are as beautiful as they are functional — built to convert.</p></div><div class="service-card"><div class="service-num">03</div><h3 class="service-name">Digital Marketing</h3><p class="service-desc">Data-driven campaigns that reach the right people at exactly the right time.</p></div></div></section><section class="works"><p class="section-label">Selected Work</p><h2 class="section-title">RECENT PROJECTS</h2><div class="works-grid"><div class="work-item">PROJECT 01</div><div class="work-item">PROJECT 02</div><div class="work-item">PROJECT 03</div><div class="work-item">PROJECT 04</div></div></section><div class="cta-band"><h2>READY TO BUILD<br>SOMETHING GREAT?</h2><button class="btn-dark">Start a Project →</button></div><footer><div class="footer-logo">APEX</div><span>© 2026 Apex Creative. All rights reserved.</span><span>hello@apexcreative.co</span></footer></body></html>`
+  },
+  {
+    id: 'portfolio',
+    name: 'Designer Portfolio',
+    category: 'Portfolio',
+    desc: 'Clean minimal portfolio for creatives, photographers, and designers.',
+    tags: ['Minimal', 'Gallery', 'Contact'],
+    html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alex Morgan — Designer</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}:root{--red:#e02020;--black:#0a0a0a;--white:#fafafa}body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--black)}nav{position:fixed;top:0;left:0;right:0;padding:28px 60px;display:flex;justify-content:space-between;align-items:center;z-index:100;mix-blend-mode:normal}.nav-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;letter-spacing:1px}.nav-links{display:flex;gap:36px;list-style:none}.nav-links a{color:var(--black);text-decoration:none;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;opacity:0.5;transition:opacity 0.2s}.nav-links a:hover{opacity:1}.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}.hero-left{padding:160px 60px 80px;display:flex;flex-direction:column;justify-content:flex-end;border-right:1px solid rgba(0,0,0,0.08)}.hero-tag{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:24px}.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,5vw,80px);font-weight:300;line-height:1.1;letter-spacing:-1px;margin-bottom:24px}.hero h1 em{font-style:italic;color:var(--red)}.hero p{font-size:0.95rem;line-height:1.8;opacity:0.55;max-width:360px;font-weight:300;margin-bottom:48px}.btn-outline-dark{display:inline-block;padding:14px 32px;border:1px solid var(--black);font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;color:var(--black);transition:all 0.25s}.btn-outline-dark:hover{background:var(--black);color:var(--white)}.hero-right{background:#f0ece6;display:flex;align-items:center;justify-content:center}.hero-img{width:80%;height:70vh;background:linear-gradient(160deg,#d4cec8,#b8b2ac);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:rgba(0,0,0,0.25);font-style:italic}.work{padding:120px 60px}.work-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px}.work h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,60px);font-weight:300}.work-count{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;opacity:0.4}.work-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px}.work-grid-2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}.work-item{background:#f0ece6;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(0,0,0,0.3);font-size:1.1rem;transition:transform 0.3s}.work-item:hover{transform:scale(1.01)}.work-item.tall{aspect-ratio:3/4}.about{padding:120px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;border-top:1px solid rgba(0,0,0,0.08)}.about-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:300;line-height:1.2;margin-bottom:24px}.about-text p{font-size:0.95rem;line-height:1.85;opacity:0.6;font-weight:300;margin-bottom:20px}.about-img{background:#f0ece6;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(0,0,0,0.25)}.contact{background:var(--black);color:var(--white);padding:120px 60px;display:flex;justify-content:space-between;align-items:center}.contact h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,72px);font-weight:300;line-height:1.1}.contact h2 em{font-style:italic;color:var(--red)}.btn-red-outline{display:inline-block;padding:16px 40px;border:1px solid var(--red);color:var(--red);font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all 0.25s}.btn-red-outline:hover{background:var(--red);color:white}footer{padding:32px 60px;border-top:1px solid rgba(0,0,0,0.08);display:flex;justify-content:space-between;font-size:0.78rem;opacity:0.4}</style></head><body><nav><div class="nav-name">Alex Morgan</div><ul class="nav-links"><li><a href="#">Work</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></nav><section class="hero"><div class="hero-left"><p class="hero-tag">Product Designer</p><h1>Creating<br><em>Meaningful</em><br>Experiences.</h1><p>I design products and digital experiences that bridge the gap between human needs and business goals.</p><a href="#" class="btn-outline-dark">View Work</a></div><div class="hero-right"><div class="hero-img">Alex Morgan</div></div></section><section class="work"><div class="work-meta"><h2>Selected Work</h2><span class="work-count">08 Projects</span></div><div class="work-grid"><div class="work-item">Brand Identity · Luxe Co.</div><div class="work-item tall">App Design · Flo</div></div><div class="work-grid-2"><div class="work-item">Web · Noma Studio</div><div class="work-item">Print · Arco Mag</div><div class="work-item">Motion · Dusk Film</div></div></section><section class="about"><div class="about-text"><h2>Design is<br><em>my craft.</em></h2><p>With over 8 years of experience, I've worked with brands ranging from early-stage startups to global Fortune 500 companies. My process centers on research, clarity, and craft.</p><p>Based in New York. Available for select freelance projects and collaborations.</p><a href="#" class="btn-outline-dark" style="margin-top:8px">About Me →</a></div><div class="about-img">Portrait</div></section><section class="contact"><div><p style="font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:20px">Get In Touch</p><h2>Let's make<br>something <em>great.</em></h2></div><a href="mailto:hello@alexmorgan.co" class="btn-red-outline">hello@alexmorgan.co</a></section><footer><span>© 2026 Alex Morgan</span><span>New York · Available for Freelance</span></footer></body></html>`
+  },
+  {
+    id: 'restaurant',
+    name: 'Restaurant & Dining',
+    category: 'Food & Drink',
+    desc: 'Elegant restaurant site with menu, reservations, and ambiance.',
+    tags: ['Menu', 'Reservations', 'Gallery'],
+    html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rossa — Fine Dining</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#faf8f5;color:#1a1a1a}nav{position:fixed;top:0;left:0;right:0;padding:28px 60px;display:flex;justify-content:space-between;align-items:center;z-index:100;background:rgba(250,248,245,0.95);backdrop-filter:blur(10px)}.nav-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;letter-spacing:1px;color:#1a1a1a}.nav-links{display:flex;gap:36px;list-style:none}.nav-links a{color:#1a1a1a;text-decoration:none;font-size:0.82rem;letter-spacing:1px;text-transform:uppercase;opacity:0.55;transition:color 0.2s}.nav-links a:hover{opacity:1;color:#e02020}.btn-res{background:#e02020;color:white;padding:10px 24px;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s}.btn-res:hover{background:#c01818}.hero{min-height:100vh;background:linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),url('') center/cover;background-color:#2a1a0e;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:120px 40px 80px}.hero-inner{max-width:700px}.hero-tag{font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:rgba(224,32,32,0.9);margin-bottom:20px}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,100px);font-weight:700;line-height:1;letter-spacing:-1px;margin-bottom:24px}.hero p{font-size:1rem;color:rgba(255,255,255,0.65);margin-bottom:48px;line-height:1.75;font-weight:300}.hero-btns{display:flex;gap:14px;justify-content:center}.hero-btn{padding:16px 36px;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border:none;transition:all 0.25s;font-family:'DM Sans',sans-serif;font-weight:500}.hero-btn.primary{background:#e02020;color:white}.hero-btn.ghost{background:none;color:white;border:1px solid rgba(255,255,255,0.35)}.hero-btn.primary:hover{background:#c01818}.hero-btn.ghost:hover{border-color:white}.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(0,0,0,0.08)}.feature{padding:56px 48px;border-right:1px solid rgba(0,0,0,0.08);text-align:center}.feature:last-child{border-right:none}.feature-icon{font-size:2rem;margin-bottom:20px}.feature h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:12px}.feature p{font-size:0.88rem;color:rgba(26,26,26,0.55);line-height:1.7;font-weight:300}.menu-section{padding:120px 60px;background:#1a1209;color:white}.menu-header{text-align:center;margin-bottom:72px}.menu-tag{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:#e02020;margin-bottom:16px}.menu-title{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,64px);margin-bottom:8px}.menu-sub{color:rgba(255,255,255,0.4);font-size:0.9rem;font-style:italic;font-family:'Playfair Display',serif}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}.menu-col h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:#e02020;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.1)}.menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.05)}.menu-item-info h4{font-size:0.95rem;font-weight:500;margin-bottom:4px}.menu-item-info p{font-size:0.8rem;color:rgba(255,255,255,0.4);font-style:italic;font-family:'Playfair Display',serif}.menu-price{font-family:'Playfair Display',serif;font-size:1.1rem;color:#e02020;white-space:nowrap;margin-left:20px}.reservation{padding:120px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}.res-text h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,56px);line-height:1.15;margin-bottom:20px}.res-text p{font-size:0.95rem;color:rgba(26,26,26,0.55);line-height:1.8;margin-bottom:32px;font-weight:300}.res-form{background:white;padding:48px;box-shadow:0 20px 60px rgba(0,0,0,0.08)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:0}.form-group label{font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;opacity:0.5;font-weight:500}.form-group input,.form-group select{padding:12px 16px;border:1px solid rgba(0,0,0,0.1);background:var(--faf8f5,#faf8f5);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s}.form-group input:focus,.form-group select:focus{border-color:#e02020}.submit-btn{width:100%;padding:16px;background:#e02020;color:white;border:none;font-family:'DM Sans',sans-serif;font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:16px;transition:background 0.2s}.submit-btn:hover{background:#c01818}footer{background:#1a1209;color:white;padding:48px 60px;display:flex;justify-content:space-between;align-items:center}.footer-logo{font-family:'Playfair Display',serif;font-size:1.8rem;color:#e02020}.footer-info{font-size:0.82rem;color:rgba(255,255,255,0.4);text-align:center;line-height:1.8}</style></head><body><nav><div class="nav-logo">Rossa</div><ul class="nav-links"><li><a href="#">Menu</a></li><li><a href="#">About</a></li><li><a href="#">Events</a></li></ul><button class="btn-res">Reserve a Table</button></nav><section class="hero"><div class="hero-inner"><p class="hero-tag">Fine Dining · Est. 1998</p><h1>Rossa</h1><p>An intimate dining experience where Italian tradition meets modern elegance. Every plate tells a story.</p><div class="hero-btns"><button class="hero-btn primary">Reserve a Table</button><button class="hero-btn ghost">View Menu</button></div></div></section><div class="features"><div class="feature"><div class="feature-icon">🍷</div><h3>Curated Wine List</h3><p>Over 200 selections from the finest Italian and French cellars, handpicked by our sommelier.</p></div><div class="feature"><div class="feature-icon">👨‍🍳</div><h3>Chef's Table</h3><p>An exclusive 8-course tasting menu prepared tableside by Executive Chef Marco Bianchi.</p></div><div class="feature"><div class="feature-icon">🌿</div><h3>Seasonal Menu</h3><p>Our menu changes with the seasons, featuring locally sourced ingredients at their peak.</p></div></div><section class="menu-section"><div class="menu-header"><p class="menu-tag">Our Menu</p><h2 class="menu-title">Tonight's Selection</h2><p class="menu-sub"><em>Menu changes seasonally</em></p></div><div class="menu-grid"><div class="menu-col"><h3>Antipasti</h3><div class="menu-item"><div class="menu-item-info"><h4>Burrata & Heirloom Tomatoes</h4><p>Basil oil, aged balsamic, sea salt</p></div><span class="menu-price">$22</span></div><div class="menu-item"><div class="menu-item-info"><h4>Prosciutto di Parma</h4><p>Melon, arugula, shaved parmesan</p></div><span class="menu-price">$28</span></div><div class="menu-item"><div class="menu-item-info"><h4>Carpaccio di Manzo</h4><p>Thinly sliced beef, capers, truffle oil</p></div><span class="menu-price">$26</span></div></div><div class="menu-col"><h3>Secondi</h3><div class="menu-item"><div class="menu-item-info"><h4>Branzino al Forno</h4><p>Roasted sea bass, lemon, capers, olives</p></div><span class="menu-price">$54</span></div><div class="menu-item"><div class="menu-item-info"><h4>Filetto di Manzo</h4><p>Beef tenderloin, truffle jus, seasonal veg</p></div><span class="menu-price">$68</span></div><div class="menu-item"><div class="menu-item-info"><h4>Risotto ai Funghi</h4><p>Wild mushroom, aged parmesan, herbs</p></div><span class="menu-price">$42</span></div></div></div></section><section class="reservation"><div class="res-text"><p style="font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:#e02020;margin-bottom:20px">Reservations</p><h2>Reserve Your Evening</h2><p>We recommend booking at least 2 weeks in advance. For parties of 8 or more, please call us directly.</p><p style="font-weight:600;font-size:1.1rem">+1 (212) 555-0192</p></div><div class="res-form"><h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:28px">Book a Table</h3><div class="form-row"><div class="form-group"><label>First Name</label><input type="text" placeholder="Marco"></div><div class="form-group"><label>Last Name</label><input type="text" placeholder="Bianchi"></div></div><div class="form-row"><div class="form-group"><label>Date</label><input type="date"></div><div class="form-group"><label>Time</label><select><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option></select></div></div><div class="form-group" style="margin-bottom:0"><label>Guests</label><select><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5-6 Guests</option><option>7+ Guests</option></select></div><button class="submit-btn">Confirm Reservation</button></div></section><footer><div class="footer-logo">Rossa</div><div class="footer-info">123 Via Roma, New York City<br>Open Tue–Sun · 6PM–11PM<br>+1 (212) 555-0192</div><div style="font-size:0.8rem;color:rgba(255,255,255,0.4)">© 2026 Rossa Restaurant</div></footer></body></html>`
+  },
+  {
+    id: 'saas',
+    name: 'SaaS Landing Page',
+    category: 'Technology',
+    desc: 'High-converting SaaS landing with features, pricing, and social proof.',
+    tags: ['Features', 'Pricing', 'CTA'],
+    html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flowly — Project Management</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#0f0f0f}nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid #f0f0f0;padding:0 60px;height:68px;display:flex;align-items:center;justify-content:space-between}.nav-logo{font-weight:800;font-size:1.3rem;letter-spacing:-0.5px}.nav-logo span{color:#e02020}.nav-links{display:flex;gap:32px;list-style:none}.nav-links a{font-size:0.875rem;font-weight:500;color:#555;text-decoration:none;transition:color 0.2s}.nav-links a:hover{color:#0f0f0f}.nav-actions{display:flex;gap:10px}.btn{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;font-weight:600;padding:10px 22px;border-radius:8px;border:none;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-block}.btn-ghost{background:none;color:#0f0f0f;border:1.5px solid #e5e5e5}.btn-ghost:hover{border-color:#0f0f0f}.btn-red{background:#e02020;color:white}.btn-red:hover{background:#c01818;transform:translateY(-1px)}.hero{padding:100px 60px 80px;text-align:center;max-width:900px;margin:0 auto}.hero-badge{display:inline-flex;align-items:center;gap:6px;background:#fff5f5;border:1px solid #ffd0d0;color:#e02020;font-size:0.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:100px;margin-bottom:28px}.hero h1{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:800;letter-spacing:-2px;line-height:1.05;margin-bottom:24px}.hero h1 span{color:#e02020}.hero p{font-size:1.15rem;color:#666;max-width:560px;margin:0 auto 44px;line-height:1.7;font-weight:400}.hero-actions{display:flex;gap:12px;justify-content:center;margin-bottom:16px}.hero-note{font-size:0.78rem;color:#aaa}.hero-visual{max-width:900px;margin:60px auto 0;background:linear-gradient(135deg,#f8f8f8,#f0f0f0);border-radius:16px;aspect-ratio:16/7;border:1px solid #e5e5e5;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:1.1rem;font-weight:600;box-shadow:0 24px 60px rgba(0,0,0,0.08)}.logos{padding:60px;border-top:1px solid #f0f0f0;text-align:center}.logos p{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:32px}.logos-row{display:flex;gap:48px;justify-content:center;align-items:center}.logo-pill{font-size:0.9rem;font-weight:700;color:#ccc;letter-spacing:-0.5px}.features{padding:100px 60px;background:#fafafa}.features-header{text-align:center;margin-bottom:72px}.features-tag{font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e02020;margin-bottom:12px}.features h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:16px}.features-sub{font-size:1rem;color:#666;max-width:480px;margin:0 auto}.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.feature-card{background:white;border-radius:16px;padding:40px 32px;border:1px solid #e8e8e8;transition:all 0.25s}.feature-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.08);transform:translateY(-4px);border-color:rgba(224,32,32,0.2)}.feature-icon{width:48px;height:48px;background:#fff5f5;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:20px}.feature-card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px}.feature-card p{font-size:0.875rem;color:#777;line-height:1.7}.pricing{padding:100px 60px}.pricing-header{text-align:center;margin-bottom:64px}.pricing h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:12px}.pricing-toggle{display:inline-flex;background:#f5f5f5;border-radius:8px;padding:4px;gap:4px;margin-top:20px}.toggle-btn{padding:8px 20px;border-radius:6px;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.82rem;font-weight:600;color:#999;background:none;transition:all 0.2s}.toggle-btn.active{background:white;color:#0f0f0f;box-shadow:0 1px 4px rgba(0,0,0,0.08)}.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.price-card{border-radius:16px;padding:40px 32px;border:1.5px solid #e5e5e5;position:relative}.price-card.featured{background:#0f0f0f;color:white;border-color:#0f0f0f}.featured-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#e02020;color:white;font-size:0.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 14px;border-radius:100px}.plan-name{font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:0.5;margin-bottom:20px}.plan-price{font-size:3rem;font-weight:800;letter-spacing:-2px;margin-bottom:4px}.plan-price span{font-size:1rem;font-weight:400;opacity:0.5}.plan-period{font-size:0.8rem;opacity:0.45;margin-bottom:32px}.plan-features{list-style:none;margin-bottom:36px}.plan-features li{font-size:0.875rem;padding:10px 0;border-bottom:1px solid rgba(128,128,128,0.12);display:flex;gap:10px;align-items:center}.plan-features li::before{content:"✓";color:#e02020;font-weight:700;flex-shrink:0}.price-card.featured .plan-features li::before{color:#ff5555}.plan-btn{width:100%;padding:14px;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.875rem;font-weight:700;cursor:pointer;transition:all 0.2s;border:none}.price-card:not(.featured) .plan-btn{background:#f5f5f5;color:#0f0f0f}.price-card:not(.featured) .plan-btn:hover{background:#e02020;color:white}.price-card.featured .plan-btn{background:#e02020;color:white}.price-card.featured .plan-btn:hover{background:#c01818}.cta{background:#e02020;padding:100px 60px;text-align:center;color:white}.cta h2{font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:-1px;margin-bottom:16px}.cta p{font-size:1rem;opacity:0.75;max-width:440px;margin:0 auto 40px;line-height:1.7}.cta-btns{display:flex;gap:12px;justify-content:center}.btn-white{background:white;color:#e02020;font-weight:700}.btn-white:hover{background:#f5f5f5}.btn-ghost-white{background:none;color:white;border:1.5px solid rgba(255,255,255,0.4)}.btn-ghost-white:hover{border-color:white}footer{padding:40px 60px;border-top:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:#aaa}.footer-logo{font-weight:800;font-size:1rem;letter-spacing:-0.5px;color:#0f0f0f}.footer-logo span{color:#e02020}</style></head><body><nav><div class="nav-logo">Flow<span>ly</span></div><ul class="nav-links"><li><a href="#">Features</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Blog</a></li></ul><div class="nav-actions"><a href="#" class="btn btn-ghost">Log In</a><a href="#" class="btn btn-red">Start Free →</a></div></nav><section class="hero"><div class="hero-badge">🚀 Now with AI-powered automation</div><h1>Project management<br>that actually<br><span>gets out of your way.</span></h1><p>Flowly brings your team's work into one place — tasks, timelines, files, and conversations — so you can focus on what matters.</p><div class="hero-actions"><a href="#" class="btn btn-red">Start for Free — No Card</a><a href="#" class="btn btn-ghost">Watch Demo ▶</a></div><p class="hero-note">Free forever for teams up to 5. No credit card required.</p><div class="hero-visual">📊 App Dashboard Preview</div></section><div class="logos"><p>Trusted by teams at</p><div class="logos-row"><span class="logo-pill">Stripe</span><span class="logo-pill">Notion</span><span class="logo-pill">Figma</span><span class="logo-pill">Vercel</span><span class="logo-pill">Linear</span></div></div><section class="features"><div class="features-header"><p class="features-tag">Features</p><h2>Everything your team needs.</h2><p class="features-sub">Built for modern teams who care about speed, clarity, and actually shipping things.</p></div><div class="features-grid"><div class="feature-card"><div class="feature-icon">⚡</div><h3>Lightning Fast</h3><p>Built for speed. Every action responds in milliseconds so your team never waits.</p></div><div class="feature-card"><div class="feature-icon">🤝</div><h3>Real-time Collaboration</h3><p>See edits, comments, and updates from your entire team as they happen.</p></div><div class="feature-card"><div class="feature-icon">🤖</div><h3>AI Automation</h3><p>Let AI handle repetitive tasks — routing, summarizing, and prioritizing your work.</p></div><div class="feature-card"><div class="feature-icon">📊</div><h3>Rich Analytics</h3><p>Understand where time goes and how to make your team more effective.</p></div><div class="feature-card"><div class="feature-icon">🔗</div><h3>200+ Integrations</h3><p>Connect with Slack, GitHub, Figma, Google Drive, and everything else you use.</p></div><div class="feature-card"><div class="feature-icon">🔐</div><h3>Enterprise Security</h3><p>SOC 2 Type II certified. SSO, audit logs, and custom permissions included.</p></div></div></section><section class="pricing"><div class="pricing-header"><p style="font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e02020;margin-bottom:12px">Pricing</p><h2>Simple, honest pricing.</h2><div class="pricing-toggle"><button class="toggle-btn active">Monthly</button><button class="toggle-btn">Annual (Save 20%)</button></div></div><div class="pricing-grid"><div class="price-card"><p class="plan-name">Starter</p><p class="plan-price">$0<span>/mo</span></p><p class="plan-period">Up to 5 team members</p><ul class="plan-features"><li>Unlimited projects</li><li>5GB storage</li><li>Basic integrations</li><li>Mobile apps</li></ul><button class="plan-btn">Get Started Free</button></div><div class="price-card featured"><div class="featured-badge">Most Popular</div><p class="plan-name" style="color:rgba(255,255,255,0.5)">Growth</p><p class="plan-price">$29<span>/mo</span></p><p class="plan-period" style="color:rgba(255,255,255,0.4)">Per workspace</p><ul class="plan-features"><li>Unlimited members</li><li>50GB storage</li><li>All integrations</li><li>AI automation</li><li>Priority support</li></ul><button class="plan-btn">Start 14-day Trial</button></div><div class="price-card"><p class="plan-name">Enterprise</p><p class="plan-price">$99<span>/mo</span></p><p class="plan-period">Unlimited everything</p><ul class="plan-features"><li>Everything in Growth</li><li>Unlimited storage</li><li>SSO & SAML</li><li>Custom contracts</li><li>Dedicated support</li></ul><button class="plan-btn">Contact Sales</button></div></div></section><section class="cta"><h2>Ready to ship faster?</h2><p>Join 50,000+ teams already using Flowly to build great products.</p><div class="cta-btns"><a href="#" class="btn btn-white">Start for Free</a><a href="#" class="btn btn-ghost-white">Talk to Sales</a></div></section><footer><div class="footer-logo">Flow<span>ly</span></div><span>© 2026 Flowly Inc. All rights reserved.</span><span>Privacy · Terms · Security</span></footer></body></html>`
+  },
+  {
+    id: 'ecommerce',
+    name: 'E-Commerce Store',
+    category: 'E-Commerce',
+    desc: 'Modern product store with featured items, categories, and cart.',
+    tags: ['Products', 'Cart', 'Featured'],
+    html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sole & Co — Premium Sneakers</title><link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#fff;color:#111}nav{background:#111;padding:0 60px;height:64px;display:flex;align-items:center;justify-content:space-between}.nav-logo{font-family:'Barlow',sans-serif;font-size:1.4rem;font-weight:900;letter-spacing:2px;color:white;text-transform:uppercase}.nav-links{display:flex;gap:32px;list-style:none}.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.82rem;text-transform:uppercase;letter-spacing:1px;transition:color 0.2s}.nav-links a:hover{color:white}.nav-right{display:flex;gap:20px;align-items:center;color:rgba(255,255,255,0.7);font-size:1.1rem}.nav-right span{cursor:pointer;transition:color 0.2s}.nav-right span:hover{color:#e02020}.hero{background:#111;color:white;min-height:85vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}.hero-left{padding:100px 80px;display:flex;flex-direction:column;justify-content:center}.hero-season{font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:#e02020;margin-bottom:20px}.hero h1{font-family:'Barlow',sans-serif;font-size:clamp(48px,6vw,90px);font-weight:900;line-height:0.9;text-transform:uppercase;margin-bottom:32px}.hero h1 em{font-style:italic;color:#e02020;display:block}.hero p{color:rgba(255,255,255,0.5);font-size:0.95rem;line-height:1.75;max-width:360px;margin-bottom:48px;font-weight:300}.hero-btns{display:flex;gap:14px}.shop-btn{padding:15px 32px;font-family:'Barlow',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.2s}.shop-btn.primary{background:#e02020;color:white}.shop-btn.primary:hover{background:#c01818}.shop-btn.outline{background:none;color:white;border:1.5px solid rgba(255,255,255,0.25)}.shop-btn.outline:hover{border-color:white}.hero-right{background:#1a1a1a;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.hero-img-placeholder{width:80%;aspect-ratio:1;background:linear-gradient(135deg,#222,#2a2a2a);display:flex;align-items:center;justify-content:center;font-family:'Barlow',sans-serif;font-size:1.2rem;letter-spacing:3px;color:rgba(255,255,255,0.15);text-transform:uppercase}.featured-band{background:#e02020;padding:16px 60px;display:flex;align-items:center;gap:48px;overflow:hidden}.band-item{font-family:'Barlow',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:3px;text-transform:uppercase;color:white;white-space:nowrap;opacity:0.9}.band-dot{width:4px;height:4px;background:rgba(255,255,255,0.5);border-radius:50%;flex-shrink:0}.products{padding:100px 60px}.products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}.products h2{font-family:'Barlow',sans-serif;font-size:clamp(36px,4vw,60px);font-weight:900;text-transform:uppercase;line-height:1}.view-all{font-size:0.8rem;font-weight:600;color:#e02020;text-decoration:none;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #e02020;padding-bottom:2px}.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.product-card{cursor:pointer;group:true}.product-img{aspect-ratio:1;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-family:'Barlow',sans-serif;font-size:0.9rem;letter-spacing:2px;color:#ccc;text-transform:uppercase;margin-bottom:16px;position:relative;overflow:hidden;transition:transform 0.3s}.product-card:hover .product-img{transform:scale(1.02)}.product-tag{position:absolute;top:12px;left:12px;background:#e02020;color:white;font-size:0.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px}.product-brand{font-size:0.72rem;color:#999;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}.product-name{font-weight:600;font-size:0.95rem;margin-bottom:8px}.product-price{font-family:'Barlow',sans-serif;font-size:1.1rem;font-weight:700}.product-price .old{color:#bbb;text-decoration:line-through;font-size:0.85rem;margin-left:8px;font-family:'DM Sans',sans-serif;font-weight:400}.promo{margin:0 60px;background:#111;padding:72px 80px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;border-radius:4px}.promo-text h2{font-family:'Barlow',sans-serif;font-size:clamp(36px,4vw,64px);font-weight:900;text-transform:uppercase;line-height:0.95;color:white;margin-bottom:24px}.promo-text h2 em{font-style:italic;color:#e02020}.promo-text p{color:rgba(255,255,255,0.45);font-size:0.95rem;line-height:1.7;margin-bottom:36px;font-weight:300}.promo-img{aspect-ratio:1;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-family:'Barlow',sans-serif;font-size:1rem;letter-spacing:3px;color:rgba(255,255,255,0.15);text-transform:uppercase}.categories{padding:100px 60px}.categories h2{font-family:'Barlow',sans-serif;font-size:clamp(36px,4vw,56px);font-weight:900;text-transform:uppercase;margin-bottom:48px}.cats-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}.cat-item{background:#f5f5f5;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;cursor:pointer;overflow:hidden;position:relative;transition:transform 0.3s}.cat-item:hover{transform:scale(1.01)}.cat-name{font-family:'Barlow',sans-serif;font-size:1.4rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}.cat-count{font-size:0.78rem;color:#777;margin-top:4px}footer{background:#111;color:white;padding:60px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-top:100px}.footer-brand .footer-logo{font-family:'Barlow',sans-serif;font-size:1.6rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}.footer-brand p{font-size:0.85rem;color:rgba(255,255,255,0.35);line-height:1.7}.footer-col h4{font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:20px}.footer-col a{display:block;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;margin-bottom:10px;transition:color 0.2s}.footer-col a:hover{color:#e02020}.footer-bottom{background:#0a0a0a;padding:20px 60px;display:flex;justify-content:space-between;font-size:0.75rem;color:rgba(255,255,255,0.3)}</style></head><body><nav><div class="nav-logo">Sole & Co</div><ul class="nav-links"><li><a href="#">New Drops</a></li><li><a href="#">Men's</a></li><li><a href="#">Women's</a></li><li><a href="#">Brands</a></li><li><a href="#">Sale</a></li></ul><div class="nav-right"><span>🔍</span><span>❤️</span><span>🛒 3</span></div></nav><section class="hero"><div class="hero-left"><p class="hero-season">SS 2026 Collection</p><h1>Step Into<br><em>Greatness.</em></h1><p>The finest sneakers from the world's top brands. New drops every Friday. Free shipping over $150.</p><div class="hero-btns"><button class="shop-btn primary">Shop Now →</button><button class="shop-btn outline">View Lookbook</button></div></div><div class="hero-right"><div class="hero-img-placeholder">New Drop</div></div></section><div class="featured-band"><span class="band-item">New Arrivals</span><span class="band-dot"></span><span class="band-item">Free Shipping $150+</span><span class="band-dot"></span><span class="band-item">30-Day Returns</span><span class="band-dot"></span><span class="band-item">Exclusive Drops</span><span class="band-dot"></span><span class="band-item">Members Save 10%</span></div><section class="products"><div class="products-header"><h2>New Arrivals</h2><a href="#" class="view-all">View All →</a></div><div class="products-grid"><div class="product-card"><div class="product-img"><span class="product-tag">New</span>SHOE 01</div><p class="product-brand">Nike</p><p class="product-name">Air Max Pulse</p><p class="product-price">$169 <span class="old">$200</span></p></div><div class="product-card"><div class="product-img">SHOE 02</div><p class="product-brand">Adidas</p><p class="product-name">Ultraboost 24</p><p class="product-price">$189</p></div><div class="product-card"><div class="product-img"><span class="product-tag">Hot</span>SHOE 03</div><p class="product-brand">New Balance</p><p class="product-name">990v6 Made in USA</p><p class="product-price">$225</p></div><div class="product-card"><div class="product-img">SHOE 04</div><p class="product-brand">Jordan</p><p class="product-name">Air Jordan 4 Retro</p><p class="product-price">$210</p></div></div></section><div class="promo"><div class="promo-text"><h2>Limited<br><em>Edition</em><br>Drop.</h2><p>The most anticipated collab of the year. Only 500 pairs available. Members get first access.</p><button class="shop-btn primary">Shop the Drop →</button></div><div class="promo-img">Collab Shoe</div></div><section class="categories"><h2>Shop By Category</h2><div class="cats-grid"><div class="cat-item" style="background:#111;color:white"><p class="cat-name">Running</p><p class="cat-count" style="color:rgba(255,255,255,0.4)">142 styles</p></div><div class="cat-item"><p class="cat-name">Lifestyle</p><p class="cat-count">89 styles</p></div><div class="cat-item" style="background:#e02020;color:white"><p class="cat-name">Basketball</p><p class="cat-count" style="color:rgba(255,255,255,0.6)">63 styles</p></div></div></section><footer><div class="footer-brand"><div class="footer-logo">Sole & Co</div><p>Premium sneakers delivered to your door. The best brands, the best prices, always.</p></div><div class="footer-col"><h4>Shop</h4><a href="#">New Arrivals</a><a href="#">Men's</a><a href="#">Women's</a><a href="#">Kids</a><a href="#">Sale</a></div><div class="footer-col"><h4>Help</h4><a href="#">Shipping Info</a><a href="#">Returns</a><a href="#">Size Guide</a><a href="#">FAQ</a></div><div class="footer-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Contact</a></div></footer><div class="footer-bottom"><span>© 2026 Sole & Co. All rights reserved.</span><span>Privacy Policy · Terms of Service</span></div></body></html>`
+  },
+  {
+    id: 'startup',
+    name: 'Startup / Product',
+    category: 'Technology',
+    desc: 'Clean modern startup page with product showcase and team.',
+    tags: ['Product', 'Team', 'Investors'],
+    html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pulse — Health Tech</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Manrope',sans-serif;background:#fff;color:#111}nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,0.06);padding:0 64px;height:68px;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:8px}.logo-dot{width:8px;height:8px;background:#e02020;border-radius:50%;display:inline-block}.nav-links{display:flex;gap:32px;list-style:none}.nav-links a{font-size:0.85rem;font-weight:500;color:#666;text-decoration:none;transition:color 0.2s}.nav-links a:hover{color:#111}.nav-cta{display:flex;gap:10px}.btn{font-family:'Manrope',sans-serif;font-size:0.85rem;font-weight:600;padding:10px 22px;border-radius:8px;border:none;cursor:pointer;transition:all 0.2s}.btn-text{background:none;color:#111;border:1.5px solid #ddd}.btn-text:hover{border-color:#111}.btn-solid{background:#111;color:white}.btn-solid:hover{background:#e02020}.hero{padding:110px 64px 80px;max-width:1200px;margin:0 auto}.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff5f5;border:1px solid #ffd5d5;padding:6px 14px;border-radius:100px;font-size:0.72rem;font-weight:700;color:#e02020;letter-spacing:0.5px;margin-bottom:32px}.badge-ping{width:7px;height:7px;background:#e02020;border-radius:50%;animation:ping 1.5s ease-in-out infinite}.@keyframes ping{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:0.5}}.hero h1{font-size:clamp(2.8rem,5vw,5rem);font-weight:800;letter-spacing:-2.5px;line-height:1.05;max-width:780px;margin-bottom:24px}.hero h1 .red{color:#e02020}.hero p{font-size:1.1rem;color:#666;max-width:520px;line-height:1.75;margin-bottom:44px;font-weight:400}.hero-cta{display:flex;gap:12px;align-items:center;margin-bottom:16px}.btn-hero{font-family:'Manrope',sans-serif;font-size:0.9rem;font-weight:700;padding:14px 28px;border-radius:10px;border:none;cursor:pointer;transition:all 0.2s}.btn-hero-solid{background:#e02020;color:white}.btn-hero-solid:hover{background:#c01818;transform:translateY(-2px)}.btn-hero-ghost{background:none;color:#111;border:1.5px solid #ddd;font-family:'Manrope',sans-serif;font-size:0.9rem;font-weight:600;padding:14px 28px;border-radius:10px;cursor:pointer;transition:all 0.2s}.btn-hero-ghost:hover{border-color:#111}.hero-sub{font-size:0.78rem;color:#bbb;font-weight:400}.metrics{padding:0 64px 80px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid #f0f0f0;padding-top:80px}.metric{padding:32px 28px;border:1px solid #f0f0f0;border-radius:12px}.metric-num{font-size:2.4rem;font-weight:800;letter-spacing:-1px;color:#111;margin-bottom:6px}.metric-num span{color:#e02020}.metric-label{font-size:0.82rem;color:#999;font-weight:500}.product{padding:80px 64px;background:#fafafa;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0}.product-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}.product-text .label{font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e02020;margin-bottom:16px}.product-text h2{font-size:clamp(2rem,3vw,3rem);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:20px}.product-text p{font-size:0.95rem;color:#666;line-height:1.8;margin-bottom:32px}.product-list{list-style:none;display:flex;flex-direction:column;gap:14px}.product-list li{display:flex;gap:12px;align-items:flex-start;font-size:0.9rem;color:#555}.product-list li::before{content:"→";color:#e02020;font-weight:700;flex-shrink:0;margin-top:1px}.product-visual{background:white;border:1px solid #e8e8e8;border-radius:20px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#ccc;font-weight:600;box-shadow:0 20px 60px rgba(0,0,0,0.06)}.team{padding:80px 64px;max-width:1200px;margin:0 auto}.team-header{margin-bottom:56px}.team-label{font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e02020;margin-bottom:12px}.team h2{font-size:clamp(2rem,3vw,3rem);font-weight:800;letter-spacing:-1px}.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.team-card{text-align:center}.team-avatar{width:100%;aspect-ratio:1;background:#f5f5f5;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:16px}.team-name{font-weight:700;font-size:0.95rem;margin-bottom:4px}.team-role{font-size:0.8rem;color:#999;margin-bottom:8px}.team-co{font-size:0.75rem;color:#ccc;font-weight:500}.cta-block{margin:0 64px;background:#111;border-radius:20px;padding:80px;text-align:center;color:white;margin-bottom:80px}.cta-block h2{font-size:clamp(2rem,4vw,3.5rem);font-weight:800;letter-spacing:-1.5px;margin-bottom:16px}.cta-block h2 span{color:#e02020}.cta-block p{color:rgba(255,255,255,0.5);max-width:440px;margin:0 auto 40px;line-height:1.7}.cta-btns{display:flex;gap:12px;justify-content:center}.btn-cta{font-family:'Manrope',sans-serif;font-size:0.9rem;font-weight:700;padding:14px 28px;border-radius:10px;cursor:pointer;transition:all 0.2s;border:none}.btn-cta-red{background:#e02020;color:white}.btn-cta-red:hover{background:#c01818}.btn-cta-ghost{background:rgba(255,255,255,0.1);color:white;border:1.5px solid rgba(255,255,255,0.2)}.btn-cta-ghost:hover{background:rgba(255,255,255,0.15)}footer{padding:32px 64px;border-top:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:#bbb}</style></head><body><nav><div class="logo"><span class="logo-dot"></span>Pulse</div><ul class="nav-links"><li><a href="#">Product</a></li><li><a href="#">Team</a></li><li><a href="#">Investors</a></li><li><a href="#">Blog</a></li></ul><div class="nav-cta"><button class="btn btn-text">Log In</button><button class="btn btn-solid">Get Early Access</button></div></nav><section class="hero"><div class="hero-badge"><div class="badge-ping"></div>Backed by Y Combinator W25</div><h1>Your health,<br>finally <span class="red">understood.</span></h1><p>Pulse uses AI to analyze your biometric data and give you personalized, actionable health insights in real time.</p><div class="hero-cta"><button class="btn-hero btn-hero-solid">Get Early Access →</button><button class="btn-hero-ghost">Watch 2-min Demo</button></div><p class="hero-sub">Join 8,400+ people on the waitlist. No spam, ever.</p></section><div class="metrics"><div class="metric"><div class="metric-num">8.4<span>K</span></div><div class="metric-label">Waitlist signups</div></div><div class="metric"><div class="metric-num">$4<span>M</span></div><div class="metric-label">Seed funding raised</div></div><div class="metric"><div class="metric-num">99<span>%</span></div><div class="metric-label">Accuracy rate</div></div><div class="metric"><div class="metric-num">24<span>/7</span></div><div class="metric-label">Real-time monitoring</div></div></div><section class="product"><div class="product-inner"><div class="product-text"><p class="label">The Product</p><h2>Health data that actually means something.</h2><p>Stop staring at raw numbers. Pulse translates complex biometric data into clear actions you can take today.</p><ul class="product-list"><li>Real-time heart rate variability tracking</li><li>AI-powered sleep quality analysis</li><li>Personalized recovery recommendations</li><li>Continuous glucose monitoring integration</li><li>Wearable-agnostic — works with any device</li></ul></div><div class="product-visual">📱 App Preview</div></div></section><section class="team"><div class="team-header"><p class="team-label">The Team</p><h2>Built by world-class founders.</h2></div><div class="team-grid"><div class="team-card"><div class="team-avatar">👩‍⚕️</div><p class="team-name">Dr. Sarah Kim</p><p class="team-role">CEO & Co-Founder</p><p class="team-co">Ex-Stanford Medicine</p></div><div class="team-card"><div class="team-avatar">👨‍💻</div><p class="team-name">James Park</p><p class="team-role">CTO & Co-Founder</p><p class="team-co">Ex-Google DeepMind</p></div><div class="team-card"><div class="team-avatar">👩‍🔬</div><p class="team-name">Dr. Priya Shah</p><p class="team-role">Head of Research</p><p class="team-co">Ex-NIH</p></div><div class="team-card"><div class="team-avatar">👨‍💼</div><p class="team-name">Marcus Chen</p><p class="team-role">Head of Growth</p><p class="team-co">Ex-Stripe</p></div></div></section><div class="cta-block"><h2>Join the <span>waitlist</span><br>before it's too late.</h2><p>We're rolling out access slowly. Get in early and be first to know when we launch.</p><div class="cta-btns"><button class="btn-cta btn-cta-red">Join the Waitlist</button><button class="btn-cta btn-cta-ghost">Learn More</button></div></div><footer><div class="logo" style="font-size:0.9rem"><span style="width:6px;height:6px;background:#e02020;border-radius:50%;display:inline-block;margin-right:6px"></span>Pulse Health</div><span>© 2026 Pulse Inc. Made with ❤️ in San Francisco.</span><span>Privacy · Terms</span></footer></body></html>`
+  },
+  {
+    id: 'blog',
+    name: 'Blog & Magazine',
+    category: 'Content',
+    desc: 'Editorial-style blog with featured posts, categories, and newsletter.',
+    tags: ['Articles', 'Editorial', 'Newsletter'],
+    html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dispatch — Modern Magazine</title><link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#fafafa;color:#111}nav{background:white;border-bottom:2px solid #111;padding:0 60px;height:64px;display:flex;align-items:center;justify-content:space-between}.nav-logo{font-family:'Libre Baskerville',serif;font-size:1.6rem;font-weight:700;letter-spacing:-0.5px}.nav-links{display:flex;gap:28px;list-style:none}.nav-links a{font-size:0.82rem;font-weight:600;text-decoration:none;color:#555;text-transform:uppercase;letter-spacing:0.5px;transition:color 0.2s}.nav-links a:hover{color:#e02020}.subscribe-btn{background:#e02020;color:white;padding:9px 20px;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s}.subscribe-btn:hover{background:#c01818}.hero-story{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e0e0e0}.hero-img{background:linear-gradient(160deg,#1a1a1a,#2a2a2a);min-height:60vh;display:flex;align-items:flex-end;padding:48px;position:relative}.img-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.2rem;color:rgba(255,255,255,0.15)}.hero-text{padding:56px 60px;display:flex;flex-direction:column;justify-content:center;background:white}.hero-cat{font-size:0.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#e02020;margin-bottom:20px;display:flex;align-items:center;gap:8px}.hero-cat::before{content:'●';font-size:0.5rem}.hero-text h1{font-family:'Libre Baskerville',serif;font-size:clamp(28px,3.5vw,48px);line-height:1.2;margin-bottom:20px;font-weight:700}.hero-text p{font-size:0.98rem;line-height:1.8;color:#555;margin-bottom:32px;font-weight:300}.hero-meta{display:flex;align-items:center;gap:20px;font-size:0.78rem;color:#999}.meta-author{font-weight:600;color:#111}.meta-sep{color:#ddd}.read-more{display:inline-block;font-size:0.78rem;font-weight:700;color:#e02020;text-decoration:none;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px;margin-top:auto}.ticker{background:#111;padding:12px 60px;display:flex;gap:40px;overflow:hidden}.ticker-item{font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);white-space:nowrap;display:flex;align-items:center;gap:16px}.ticker-cat{color:#e02020}.grid-section{padding:60px;display:grid;grid-template-columns:2fr 1fr;gap:48px}.articles-main{display:flex;flex-direction:column;gap:0}.article-row{display:grid;grid-template-columns:1fr 2fr;gap:32px;padding:32px 0;border-bottom:1px solid #e0e0e0;align-items:center}.article-thumb{aspect-ratio:4/3;background:linear-gradient(135deg,#f0f0f0,#e0e0e0);display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-style:italic;font-size:0.85rem;color:#bbb}.article-info .art-cat{font-size:0.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e02020;margin-bottom:8px}.article-info h2{font-family:'Libre Baskerville',serif;font-size:1.25rem;line-height:1.35;margin-bottom:10px;font-weight:700;transition:color 0.2s;cursor:pointer}.article-info h2:hover{color:#e02020}.article-info p{font-size:0.88rem;color:#666;line-height:1.7;margin-bottom:14px;font-weight:300}.article-meta{font-size:0.75rem;color:#aaa}.sidebar{display:flex;flex-direction:column;gap:32px}.sidebar-section{border-top:2px solid #111;padding-top:20px}.sidebar-title{font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}.trending-list{display:flex;flex-direction:column;gap:16px}.trending-item{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}.trending-num{font-family:'Libre Baskerville',serif;font-size:1.4rem;font-weight:700;color:#e0e0e0;line-height:1}.trending-item h4{font-family:'Libre Baskerville',serif;font-size:0.9rem;line-height:1.4;cursor:pointer;transition:color 0.2s}.trending-item h4:hover{color:#e02020}.trending-item p{font-size:0.72rem;color:#aaa;margin-top:4px}.newsletter{background:#111;color:white;padding:72px 60px;text-align:center}.newsletter h2{font-family:'Libre Baskerville',serif;font-size:clamp(28px,4vw,48px);margin-bottom:14px}.newsletter p{color:rgba(255,255,255,0.5);margin-bottom:36px;line-height:1.7;font-weight:300;max-width:480px;margin-left:auto;margin-right:auto}.email-form{display:flex;gap:0;max-width:480px;margin:0 auto}.email-input{flex:1;padding:14px 20px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-right:none;color:white;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none}.email-input::placeholder{color:rgba(255,255,255,0.3)}.email-btn{padding:14px 28px;background:#e02020;color:white;border:none;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background 0.2s}.email-btn:hover{background:#c01818}footer{background:white;border-top:2px solid #111;padding:40px 60px;display:flex;justify-content:space-between;align-items:center}.footer-logo{font-family:'Libre Baskerville',serif;font-size:1.2rem;font-weight:700}.footer-links{display:flex;gap:24px}.footer-links a{font-size:0.78rem;color:#999;text-decoration:none;font-weight:500;transition:color 0.2s}.footer-links a:hover{color:#e02020}.footer-copy{font-size:0.75rem;color:#bbb}</style></head><body><nav><div class="nav-logo">Dispatch</div><ul class="nav-links"><li><a href="#">World</a></li><li><a href="#">Tech</a></li><li><a href="#">Culture</a></li><li><a href="#">Business</a></li><li><a href="#">Opinion</a></li></ul><button class="subscribe-btn">Subscribe</button></nav><section class="hero-story"><div class="hero-img"><div class="img-placeholder">Feature Image</div></div><div class="hero-text"><span class="hero-cat">Cover Story</span><h1>The Age of AI Has Already Changed How We Work — Now It's Changing How We Think</h1><p>As artificial intelligence becomes embedded in daily life, researchers are asking a more fundamental question: what happens to human cognition when the hardest thinking is outsourced?</p><div class="hero-meta"><span class="meta-author">Sarah Reynolds</span><span class="meta-sep">·</span><span>February 19, 2026</span><span class="meta-sep">·</span><span>8 min read</span></div><a href="#" class="read-more">Read Full Story →</a></div></section><div class="ticker"><div class="ticker-item"><span class="ticker-cat">Breaking</span>Fed holds rates steady for third consecutive quarter</div><div class="ticker-item"><span class="ticker-cat">Tech</span>OpenAI announces GPT-5 integration with enterprise systems</div><div class="ticker-item"><span class="ticker-cat">World</span>Climate summit reaches landmark emissions agreement</div></div><div class="grid-section"><div class="articles-main"><div class="article-row"><div class="article-thumb">Image</div><div class="article-info"><p class="art-cat">Technology</p><h2>Why Every Company Is Now a Software Company (Whether They Know It or Not)</h2><p>The blurring line between tech firms and traditional industries is reshaping how we define competition and value creation.</p><div class="article-meta">Marcus Webb · Feb 18 · 6 min</div></div></div><div class="article-row"><div class="article-thumb">Image</div><div class="article-info"><p class="art-cat">Business</p><h2>The Quiet Return of Manufacturing to America's Heartland</h2><p>A combination of geopolitical pressure and automation advances is bringing factory jobs back — but they look nothing like before.</p><div class="article-meta">Diane Kowalski · Feb 17 · 9 min</div></div></div><div class="article-row"><div class="article-thumb">Image</div><div class="article-info"><p class="art-cat">Culture</p><h2>Generation Z Is Rewriting the Rules of Ambition — and Employers Are Struggling to Keep Up</h2><p>New data shows young workers value flexibility, meaning, and mental health over salary. Is this a crisis or an evolution?</p><div class="article-meta">Jess Park · Feb 16 · 7 min</div></div></div></div><aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">Trending Now</div><div class="trending-list"><div class="trending-item"><span class="trending-num">01</span><div><h4>The Future of Remote Work Is Not What Anyone Predicted</h4><p>4.2K reads today</p></div></div><div class="trending-item"><span class="trending-num">02</span><div><h4>Why Sleep Is the Most Undervalued Performance Tool</h4><p>3.8K reads today</p></div></div><div class="trending-item"><span class="trending-num">03</span><div><h4>The $1 Trillion Opportunity in Climate Tech</h4><p>2.9K reads today</p></div></div><div class="trending-item"><span class="trending-num">04</span><div><h4>Inside the World's Most Ambitious Urban Design Project</h4><p>2.1K reads today</p></div></div></div></div><div class="sidebar-section"><div class="sidebar-title">Categories</div><div style="display:flex;flex-wrap:wrap;gap:8px"><span style="background:#111;color:white;padding:6px 14px;font-size:0.72rem;font-weight:700">World</span><span style="border:1px solid #ddd;padding:6px 14px;font-size:0.72rem;font-weight:700;cursor:pointer">Tech</span><span style="border:1px solid #ddd;padding:6px 14px;font-size:0.72rem;font-weight:700;cursor:pointer">Business</span><span style="background:#e02020;color:white;padding:6px 14px;font-size:0.72px font-weight:700">Culture</span><span style="border:1px solid #ddd;padding:6px 14px;font-size:0.72rem;font-weight:700;cursor:pointer">Opinion</span></div></div></aside></div><section class="newsletter"><h2>Never Miss a Story</h2><p>Join 120,000 readers who get the most important stories delivered every morning.</p><div class="email-form"><input class="email-input" type="email" placeholder="Enter your email address"><button class="email-btn">Subscribe →</button></div></section><footer><div class="footer-logo">Dispatch</div><div class="footer-links"><a href="#">About</a><a href="#">Advertise</a><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div><p class="footer-copy">© 2026 Dispatch Media. All rights reserved.</p></footer></body></html>`
+  },
+  {
+    id: 'consulting',
+    name: 'Consulting / Law Firm',
+    category: 'Professional',
+    desc: 'Authoritative, trust-building site for law firms and consultants.',
+    tags: ['Services', 'Team', 'Trust'],
+    html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harlow & Associates — Legal Counsel</title><link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#f9f7f4;color:#1a1410}:root{--gold:#8b6914;--dark:#1a1410;--cream:#f9f7f4}nav{background:var(--dark);padding:0 80px;height:76px;display:flex;align-items:center;justify-content:space-between}.nav-logo{font-family:'Cormorant',serif;font-size:1.4rem;font-weight:600;letter-spacing:1px;color:#f9f7f4}.nav-logo span{color:var(--gold)}.nav-links{display:flex;gap:40px;list-style:none}.nav-links a{color:rgba(249,247,244,0.55);text-decoration:none;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s}.nav-links a:hover{color:var(--gold)}.nav-contact{background:var(--gold);color:white;padding:11px 24px;font-size:0.76rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s}.nav-contact:hover{background:#7a5c10}.hero{background:var(--dark);color:#f9f7f4;padding:140px 80px 100px;position:relative;overflow:hidden}.hero::before{content:'';position:absolute;top:0;right:0;width:40%;height:100%;background:linear-gradient(to left,rgba(139,105,20,0.08),transparent)}.hero-eyebrow{font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:12px}.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold)}.hero h1{font-family:'Cormorant',serif;font-size:clamp(44px,5vw,80px);font-weight:500;line-height:1.1;letter-spacing:-0.5px;max-width:760px;margin-bottom:28px}.hero h1 em{font-style:italic;color:var(--gold)}.hero p{font-size:1rem;color:rgba(249,247,244,0.55);max-width:520px;line-height:1.85;font-weight:300;margin-bottom:56px}.hero-btns{display:flex;gap:16px}.btn-gold{background:var(--gold);color:white;padding:15px 36px;font-size:0.8rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s}.btn-gold:hover{background:#7a5c10}.btn-outline-gold{background:none;color:#f9f7f4;border:1px solid rgba(139,105,20,0.5);padding:15px 36px;font-size:0.8rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.2s}.btn-outline-gold:hover{border-color:var(--gold);color:var(--gold)}.awards-bar{background:#f0ebe3;border-bottom:1px solid #e0d8cc;padding:20px 80px;display:flex;gap:60px;align-items:center}.award-item{display:flex;align-items:center;gap:12px;font-size:0.78rem;color:#555;white-space:nowrap}.award-icon{font-size:1rem}.practices{padding:100px 80px}.section-label{font-size:0.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px}.section-label::before{content:'';width:20px;height:1px;background:var(--gold)}.section-h{font-family:'Cormorant',serif;font-size:clamp(32px,4vw,56px);font-weight:500;line-height:1.15;margin-bottom:56px}.practices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e0d8cc}.practice-card{background:#f9f7f4;padding:48px 36px;position:relative;overflow:hidden;transition:background 0.3s;cursor:default}.practice-card:hover{background:#f0ebe3}.practice-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}.practice-card:hover::before{transform:scaleX(1)}.practice-num{font-family:'Cormorant',serif;font-size:3rem;color:rgba(139,105,20,0.15);line-height:1;margin-bottom:20px}.practice-name{font-family:'Cormorant',serif;font-size:1.4rem;font-weight:600;margin-bottom:12px}.practice-desc{font-size:0.88rem;color:#777;line-height:1.75;font-weight:300}.attorneys{padding:0 80px 100px}.attorneys-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}.attorneys h2{font-family:'Cormorant',serif;font-size:clamp(28px,4vw,52px);font-weight:500}.all-link{font-size:0.76rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}.attorneys-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.attorney-card{background:white;border:1px solid #e0d8cc}.attorney-photo{aspect-ratio:3/4;background:linear-gradient(160deg,#e0d8cc,#d0c8bc);display:flex;align-items:flex-end;padding:20px}.attorney-badge{background:var(--dark);color:#f9f7f4;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;padding:6px 12px}.attorney-info{padding:24px}.attorney-name{font-family:'Cormorant',serif;font-size:1.15rem;font-weight:600;margin-bottom:4px}.attorney-title{font-size:0.78rem;color:var(--gold);margin-bottom:4px;font-weight:500}.attorney-spec{font-size:0.78rem;color:#999}.testimonial{background:var(--dark);color:#f9f7f4;padding:100px 80px}.testimonial-inner{max-width:760px;margin:0 auto;text-align:center}.quote-mark{font-family:'Cormorant',serif;font-size:5rem;color:var(--gold);line-height:0.5;margin-bottom:32px}.testimonial blockquote{font-family:'Cormorant',serif;font-size:clamp(1.3rem,2.5vw,2rem);font-weight:400;font-style:italic;line-height:1.6;margin-bottom:40px;color:rgba(249,247,244,0.9)}.testimonial-author{font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}.contact-section{padding:100px 80px;display:grid;grid-template-columns:1fr 1fr;gap:80px}.contact-info h2{font-family:'Cormorant',serif;font-size:clamp(28px,4vw,52px);font-weight:500;line-height:1.15;margin-bottom:24px}.contact-info p{font-size:0.95rem;color:#666;line-height:1.8;margin-bottom:36px;font-weight:300}.contact-details{display:flex;flex-direction:column;gap:16px}.contact-item{font-size:0.88rem;display:flex;gap:12px}.contact-label{color:var(--gold);font-weight:600;min-width:80px}.contact-form{background:white;border:1px solid #e0d8cc;padding:48px}.form-group{margin-bottom:20px}.form-group label{display:block;font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;color:#888;margin-bottom:8px;font-weight:600}.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:1px solid #e0d8cc;background:#faf8f5;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:#1a1410;outline:none;transition:border-color 0.2s}.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}.form-group textarea{height:100px;resize:vertical}.submit-btn{width:100%;padding:15px;background:var(--gold);color:white;border:none;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:8px;transition:background 0.2s}.submit-btn:hover{background:#7a5c10}footer{background:#120f0b;color:rgba(249,247,244,0.4);padding:40px 80px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem}.footer-logo{font-family:'Cormorant',serif;font-size:1.2rem;color:var(--gold)}</style></head><body><nav><div class="nav-logo">Harlow <span>&</span> Associates</div><ul class="nav-links"><li><a href="#">Practice Areas</a></li><li><a href="#">Attorneys</a></li><li><a href="#">Results</a></li><li><a href="#">About</a></li></ul><button class="nav-contact">Schedule Consultation</button></nav><section class="hero"><div class="hero-eyebrow">Established 1987 · New York</div><h1>Trusted Counsel<br>for <em>Complex</em> Matters.</h1><p>For over three decades, Harlow & Associates has represented individuals, corporations, and institutions in the most challenging legal proceedings.</p><div class="hero-btns"><button class="btn-gold">Schedule Consultation</button><button class="btn-outline-gold">Our Practice Areas</button></div></section><div class="awards-bar"><div class="award-item"><span class="award-icon">⭐</span>Best Law Firm 2025 — US News</div><div class="award-item"><span class="award-icon">🏛️</span>Super Lawyers Top 100</div><div class="award-item"><span class="award-icon">⚖️</span>AV Preeminent Rating</div><div class="award-item"><span class="award-icon">📋</span>$2.4B in Settlements</div></div><section class="practices"><p class="section-label">Our Expertise</p><h2 class="section-h">Practice Areas</h2><div class="practices-grid"><div class="practice-card"><div class="practice-num">01</div><h3 class="practice-name">Corporate Law</h3><p class="practice-desc">M&A, securities, corporate governance, and complex commercial transactions for public and private companies.</p></div><div class="practice-card"><div class="practice-num">02</div><h3 class="practice-name">Litigation</h3><p class="practice-desc">High-stakes trial and appellate representation in federal and state courts across the country.</p></div><div class="practice-card"><div class="practice-num">03</div><h3 class="practice-name">Real Estate</h3><p class="practice-desc">Acquisitions, development, financing, and dispute resolution for commercial and residential matters.</p></div><div class="practice-card"><div class="practice-num">04</div><h3 class="practice-name">Employment Law</h3><p class="practice-desc">Representing both employers and employees in discrimination, wrongful termination, and wage disputes.</p></div><div class="practice-card"><div class="practice-num">05</div><h3 class="practice-name">Estate Planning</h3><p class="practice-desc">Comprehensive wealth transfer strategies, trusts, and estate administration for high-net-worth families.</p></div><div class="practice-card"><div class="practice-num">06</div><h3 class="practice-name">Tax Law</h3><p class="practice-desc">Strategic tax planning, IRS controversy, and international tax matters for businesses and individuals.</p></div></div></section><section class="attorneys"><div class="attorneys-header"><h2>Our Attorneys</h2><a href="#" class="all-link">View All Attorneys →</a></div><div class="attorneys-grid"><div class="attorney-card"><div class="attorney-photo"><span class="attorney-badge">Partner</span></div><div class="attorney-info"><h3 class="attorney-name">Richard Harlow</h3><p class="attorney-title">Managing Partner</p><p class="attorney-spec">Corporate · M&A</p></div></div><div class="attorney-card"><div class="attorney-photo" style="background:linear-gradient(160deg,#d8d0c8,#c8c0b8)"><span class="attorney-badge">Partner</span></div><div class="attorney-info"><h3 class="attorney-name">Diana Chen</h3><p class="attorney-title">Senior Partner</p><p class="attorney-spec">Litigation · Appeals</p></div></div><div class="attorney-card"><div class="attorney-photo" style="background:linear-gradient(160deg,#c8c8d8,#b8b8c8)"><span class="attorney-badge">Associate</span></div><div class="attorney-info"><h3 class="attorney-name">James Sullivan</h3><p class="attorney-title">Senior Associate</p><p class="attorney-spec">Real Estate · Tax</p></div></div><div class="attorney-card"><div class="attorney-photo" style="background:linear-gradient(160deg,#d8c8c8,#c8b8b8)"><span class="attorney-badge">Associate</span></div><div class="attorney-info"><h3 class="attorney-name">Priya Mehta</h3><p class="attorney-title">Associate</p><p class="attorney-spec">Employment · Labor</p></div></div></div></section><section class="testimonial"><div class="testimonial-inner"><div class="quote-mark">"</div><blockquote>Harlow & Associates navigated one of the most complex corporate disputes I've ever been involved in. Their attention to detail and strategic thinking was extraordinary.</blockquote><div class="testimonial-author">— CEO, Fortune 500 Company</div></div></section><section class="contact-section"><div class="contact-info"><p class="section-label">Contact Us</p><h2>Schedule a Consultation</h2><p>Our attorneys are available for confidential consultations. We work on a range of fee arrangements including contingency for qualifying cases.</p><div class="contact-details"><div class="contact-item"><span class="contact-label">Phone</span><span>+1 (212) 555-0140</span></div><div class="contact-item"><span class="contact-label">Email</span><span>info@harlowlaw.com</span></div><div class="contact-item"><span class="contact-label">Office</span><span>350 Park Avenue, New York, NY 10022</span></div><div class="contact-item"><span class="contact-label">Hours</span><span>Mon–Fri 8:30 AM – 6:00 PM EST</span></div></div></div><div class="contact-form"><h3 style="font-family:'Cormorant',serif;font-size:1.4rem;font-weight:600;margin-bottom:28px">Request a Consultation</h3><div class="form-group"><label>Full Name</label><input type="text" placeholder="Richard Smith"></div><div class="form-group"><label>Email Address</label><input type="email" placeholder="richard@company.com"></div><div class="form-group"><label>Practice Area</label><select><option>Corporate Law</option><option>Litigation</option><option>Real Estate</option><option>Employment Law</option><option>Estate Planning</option><option>Tax Law</option></select></div><div class="form-group"><label>Brief Description</label><textarea placeholder="Please describe your legal matter..."></textarea></div><button class="submit-btn">Submit Request →</button></div></section><footer><div class="footer-logo">Harlow & Associates</div><span>© 2026 Harlow & Associates LLP. All rights reserved. Attorney Advertising.</span><span>Privacy Policy · Disclaimer</span></footer></body></html>`
+  },
+  {
+    id: 'fitness',
+    name: 'Fitness & Gym',
+    category: 'Health',
+    desc: 'High-energy fitness studio with classes, trainers, and memberships.',
+    tags: ['Classes', 'Trainers', 'Membership'],
+    html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IRON Fitness — Train Like You Mean It</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#0d0d0d;color:#f5f5f5}nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,13,13,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(224,32,32,0.2);padding:0 60px;height:68px;display:flex;align-items:center;justify-content:space-between}.nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#f5f5f5}.nav-logo span{color:#e02020}.nav-links{display:flex;gap:36px;list-style:none}.nav-links a{font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,245,245,0.5);text-decoration:none;transition:color 0.2s;font-weight:500}.nav-links a:hover{color:#e02020}.join-btn{background:#e02020;color:white;padding:10px 24px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background 0.2s}.join-btn:hover{background:#c01818}.hero{min-height:100vh;background:#0d0d0d;display:flex;align-items:center;padding:120px 60px 80px;position:relative;overflow:hidden}.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(224,32,32,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(224,32,32,0.04) 1px,transparent 1px);background-size:60px 60px}.hero-glow{position:absolute;top:20%;left:0;width:500px;height:500px;background:radial-gradient(circle,rgba(224,32,32,0.08) 0%,transparent 70%);pointer-events:none}.hero-content{max-width:720px;position:relative;z-index:2}.hero-eyebrow{font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:#e02020;margin-bottom:20px}.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(60px,10vw,130px);font-weight:900;line-height:0.88;text-transform:uppercase;margin-bottom:36px}.hero h1 .line2{color:#e02020;font-style:italic;display:block}.hero p{font-size:1rem;color:rgba(245,245,245,0.5);max-width:440px;line-height:1.75;font-weight:300;margin-bottom:48px}.hero-cta{display:flex;gap:16px;align-items:center}.cta-main{background:#e02020;color:white;padding:16px 40px;font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);transition:background 0.2s}.cta-main:hover{background:#c01818}.cta-ghost{color:#f5f5f5;font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;opacity:0.5;transition:opacity 0.2s;background:none;border:none;font-family:'DM Sans',sans-serif}.cta-ghost:hover{opacity:1}.stats-bar{background:#111;border-top:1px solid rgba(224,32,32,0.2);border-bottom:1px solid rgba(224,32,32,0.2);padding:0 60px;display:grid;grid-template-columns:repeat(4,1fr)}.stat-item{padding:36px 40px;border-right:1px solid rgba(255,255,255,0.05);text-align:center}.stat-item:last-child{border-right:none}.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;color:#e02020;line-height:1;margin-bottom:4px}.stat-label{font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,245,245,0.35);font-weight:500}.classes{padding:100px 60px}.classes-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}.classes-header h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(40px,6vw,80px);font-weight:900;text-transform:uppercase;line-height:1}.view-all{font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;color:#e02020;text-decoration:none;border-bottom:1px solid rgba(224,32,32,0.5)}.classes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,0.04)}.class-card{background:#111;padding:40px 32px;position:relative;overflow:hidden;transition:background 0.3s;cursor:default}.class-card:hover{background:#161616}.class-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:#e02020;transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}.class-card:hover::before{transform:scaleX(1)}.class-level{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(224,32,32,0.8);margin-bottom:16px}.class-name{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}.class-desc{font-size:0.88rem;color:rgba(245,245,245,0.45);line-height:1.7;font-weight:300;margin-bottom:24px}.class-meta{display:flex;gap:20px;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,245,245,0.3)}.trainers{padding:0 60px 100px}.trainers h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(40px,6vw,80px);font-weight:900;text-transform:uppercase;margin-bottom:56px}.trainers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.trainer-card{position:relative;overflow:hidden;cursor:pointer}.trainer-img{aspect-ratio:3/4;background:linear-gradient(160deg,#1a1a1a,#222);display:flex;align-items:flex-end;padding:24px;transition:transform 0.3s}.trainer-card:hover .trainer-img{transform:scale(1.03)}.trainer-info{position:relative;z-index:1}.trainer-name{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:900;text-transform:uppercase;letter-spacing:1px}.trainer-spec{font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:#e02020;margin-top:4px}.membership{background:#e02020;padding:100px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}.membership-text h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(40px,6vw,80px);font-weight:900;text-transform:uppercase;line-height:0.95;color:white;margin-bottom:24px}.membership-text p{color:rgba(255,255,255,0.75);font-size:1rem;line-height:1.75;margin-bottom:40px;font-weight:300}.plan-cards{display:flex;flex-direction:column;gap:12px}.plan-card{background:rgba(0,0,0,0.25);padding:28px 32px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background 0.2s}.plan-card:hover{background:rgba(0,0,0,0.4)}.plan-card.active{background:white}.plan-name{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;text-transform:uppercase;color:white}.plan-card.active .plan-name{color:#e02020}.plan-desc{font-size:0.78rem;color:rgba(255,255,255,0.6);margin-top:2px}.plan-card.active .plan-desc{color:#e02020;opacity:0.7}.plan-price{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;color:white}.plan-card.active .plan-price{color:#e02020}.cta-band{background:#111;padding:80px 60px;text-align:center;border-top:1px solid rgba(224,32,32,0.2)}.cta-band h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(40px,7vw,100px);font-weight:900;text-transform:uppercase;line-height:0.9;margin-bottom:40px}.cta-band h2 em{font-style:italic;color:#e02020}.cta-main-big{background:#e02020;color:white;padding:20px 64px;font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s;clip-path:polygon(16px 0%,100% 0%,calc(100% - 16px) 100%,0% 100%)}.cta-main-big:hover{background:#c01818}footer{background:#080808;padding:40px 60px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.05)}.footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;letter-spacing:3px;text-transform:uppercase}.footer-logo span{color:#e02020}.footer-links{display:flex;gap:28px}.footer-links a{font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,245,245,0.3);text-decoration:none;transition:color 0.2s}.footer-links a:hover{color:#e02020}</style></head><body><nav><div class="nav-logo">IR<span>O</span>N</div><ul class="nav-links"><li><a href="#">Classes</a></li><li><a href="#">Trainers</a></li><li><a href="#">Schedule</a></li><li><a href="#">Membership</a></li></ul><button class="join-btn">Join Now</button></nav><section class="hero"><div class="hero-grid-bg"></div><div class="hero-glow"></div><div class="hero-content"><p class="hero-eyebrow">Premium Fitness Studio · NYC</p><h1>Train Hard.<br><span class="line2">Get Results.</span></h1><p>Elite training programs, world-class coaches, and a community that pushes you beyond what you thought possible.</p><div class="hero-cta"><button class="cta-main">Start Free Trial →</button><button class="cta-ghost">View Schedule ↓</button></div></div></section><div class="stats-bar"><div class="stat-item"><div class="stat-num">12K+</div><div class="stat-label">Members</div></div><div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Weekly Classes</div></div><div class="stat-item"><div class="stat-num">28</div><div class="stat-label">Elite Trainers</div></div><div class="stat-item"><div class="stat-num">4</div><div class="stat-label">NYC Locations</div></div></div><section class="classes"><div class="classes-header"><h2>Our Classes</h2><a href="#" class="view-all">Full Schedule →</a></div><div class="classes-grid"><div class="class-card"><p class="class-level">All Levels</p><h3 class="class-name">HIIT Burn</h3><p class="class-desc">60 minutes of high-intensity intervals designed to maximize caloric burn and build explosive power.</p><div class="class-meta"><span>60 MIN</span><span>·</span><span>Cardio + Strength</span></div></div><div class="class-card"><p class="class-level">Intermediate–Advanced</p><h3 class="class-name">Powerlifting</h3><p class="class-desc">Master the squat, bench, and deadlift with expert coaching and progressive programming.</p><div class="class-meta"><span>75 MIN</span><span>·</span><span>Strength</span></div></div><div class="class-card"><p class="class-level">All Levels</p><h3 class="class-name">Kickboxing</h3><p class="class-desc">Combat-inspired cardio that builds coordination, confidence, and burns serious calories.</p><div class="class-meta"><span>45 MIN</span><span>·</span><span>Cardio + Combat</span></div></div><div class="class-card"><p class="class-level">Beginner–Intermediate</p><h3 class="class-name">Yoga Flow</h3><p class="class-desc">Dynamic vinyasa-style yoga to improve flexibility, balance, and mental clarity.</p><div class="class-meta"><span>60 MIN</span><span>·</span><span>Flexibility</span></div></div><div class="class-card"><p class="class-level">All Levels</p><h3 class="class-name">Spin Cycle</h3><p class="class-desc">High-energy indoor cycling to your favorite music. Burn up to 700 calories per session.</p><div class="class-meta"><span>45 MIN</span><span>·</span><span>Cardio</span></div></div><div class="class-card"><p class="class-level">Advanced</p><h3 class="class-name">CrossTraining</h3><p class="class-desc">Functional fitness workouts that combine Olympic lifting, gymnastics, and metabolic conditioning.</p><div class="class-meta"><span>60 MIN</span><span>·</span><span>Full Body</span></div></div></div></section><section class="trainers"><h2>Elite Trainers</h2><div class="trainers-grid"><div class="trainer-card"><div class="trainer-img"><div class="trainer-info"><p class="trainer-name">Marcus Cole</p><p class="trainer-spec">Powerlifting · Strength</p></div></div></div><div class="trainer-card"><div class="trainer-img" style="background:linear-gradient(160deg,#222,#2a2a2a)"><div class="trainer-info"><p class="trainer-name">Zara Ahmed</p><p class="trainer-spec">HIIT · Conditioning</p></div></div></div><div class="trainer-card"><div class="trainer-img" style="background:linear-gradient(160deg,#1e1e1e,#282828)"><div class="trainer-info"><p class="trainer-name">Tyler Brooks</p><p class="trainer-spec">CrossTraining · Olympic</p></div></div></div><div class="trainer-card"><div class="trainer-img" style="background:linear-gradient(160deg,#1a1a2a,#222235)"><div class="trainer-info"><p class="trainer-name">Sofia Rivera</p><p class="trainer-spec">Yoga · Mobility</p></div></div></div></div></section><section class="membership"><div class="membership-text"><h2>Choose Your Plan.</h2><p>No long-term contracts. Cancel anytime. Every plan includes full facility access, lockers, and unlimited group classes.</p><button class="cta-main" style="font-size:1rem;padding:14px 32px">Start Free 7-Day Trial</button></div><div class="plan-cards"><div class="plan-card active"><div><p class="plan-name">Basic</p><p class="plan-desc">3 days/week + group classes</p></div><div class="plan-price">$59<span style="font-size:1rem;font-weight:400">/mo</span></div></div><div class="plan-card"><div><p class="plan-name">Performance</p><p class="plan-desc">Unlimited + 2 PT sessions</p></div><div class="plan-price" style="color:white">$99<span style="font-size:1rem;font-weight:400">/mo</span></div></div><div class="plan-card"><div><p class="plan-name">Elite</p><p class="plan-desc">Unlimited + 8 PT sessions + nutrition</p></div><div class="plan-price" style="color:white">$199<span style="font-size:1rem;font-weight:400">/mo</span></div></div></div></section><div class="cta-band"><h2>No more<br><em>excuses.</em></h2><button class="cta-main-big">Join Iron Today →</button></div><footer><div class="footer-logo">IR<span>O</span>N</div><div class="footer-links"><a href="#">Classes</a><a href="#">Schedule</a><a href="#">Trainers</a><a href="#">Membership</a><a href="#">Contact</a></div><span style="font-size:0.75rem;color:rgba(245,245,245,0.25)">© 2026 IRON Fitness. All rights reserved.</span></footer></body></html>`
+  },
+  {
+    id: 'realestate',
+    name: 'Real Estate',
+    category: 'Real Estate',
+    desc: 'Luxury property listings with search, featured homes, and agent info.',
+    tags: ['Listings', 'Search', 'Agent'],
+    html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meridian Realty — Luxury Properties</title><link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#fcfaf7;color:#1a1a1a}:root{--red:#c0392b;--cream:#fcfaf7;--dark:#1a1a1a}nav{position:sticky;top:0;z-index:100;background:rgba(252,250,247,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,0.08);padding:0 60px;height:72px;display:flex;align-items:center;justify-content:space-between}.nav-logo{font-family:'Tenor Sans',sans-serif;font-size:1.2rem;letter-spacing:2px;text-transform:uppercase;color:var(--dark)}.nav-logo span{color:var(--red)}.nav-links{display:flex;gap:36px;list-style:none}.nav-links a{font-size:0.8rem;font-weight:500;color:#777;text-decoration:none;letter-spacing:0.5px;transition:color 0.2s}.nav-links a:hover{color:var(--dark)}.nav-cta{display:flex;gap:10px}.btn{font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;padding:10px 22px;border:none;cursor:pointer;transition:all 0.2s;letter-spacing:0.5px}.btn-outline{background:none;color:var(--dark);border:1.5px solid rgba(0,0,0,0.15)}.btn-outline:hover{border-color:var(--dark)}.btn-red{background:var(--red);color:white}.btn-red:hover{background:#a93226}.hero{padding:0;background:var(--dark);min-height:85vh;display:grid;grid-template-columns:55% 45%;overflow:hidden;position:relative}.hero-left{padding:140px 80px 80px;display:flex;flex-direction:column;justify-content:center}.hero-tag{font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:24px;display:flex;align-items:center;gap:10px}.hero-tag::before{content:'';width:20px;height:1px;background:var(--red)}.hero h1{font-family:'Tenor Sans',sans-serif;font-size:clamp(40px,5vw,72px);line-height:1.15;color:#f5f0ea;margin-bottom:24px;letter-spacing:-0.5px}.hero p{font-size:0.95rem;color:rgba(245,240,234,0.5);line-height:1.8;max-width:420px;margin-bottom:48px;font-weight:300}.search-box{background:white;padding:24px;display:flex;gap:0;max-width:560px}.search-select{padding:12px 16px;border:none;background:#f8f6f3;font-family:'DM Sans',sans-serif;font-size:0.85rem;color:#555;border-right:1px solid #e0d8d0;min-width:140px;outline:none;cursor:pointer}.search-input{flex:1;padding:12px 16px;border:none;font-family:'DM Sans',sans-serif;font-size:0.85rem;color:#1a1a1a;background:#f8f6f3;outline:none}.search-btn{background:var(--red);color:white;padding:12px 24px;border:none;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;letter-spacing:0.5px;cursor:pointer;white-space:nowrap;transition:background 0.2s}.search-btn:hover{background:#a93226}.hero-right{position:relative;overflow:hidden}.hero-img-wrap{position:absolute;inset:0;background:linear-gradient(to right,rgba(26,26,26,0.3),transparent),linear-gradient(160deg,#2a2420,#3a3028);display:flex;align-items:center;justify-content:center;font-family:'Tenor Sans',sans-serif;font-size:1.1rem;letter-spacing:2px;color:rgba(245,240,234,0.2);text-transform:uppercase}.stats-row{background:white;border-bottom:1px solid rgba(0,0,0,0.06);padding:0 60px;display:flex}.stat-item{padding:28px 48px;border-right:1px solid rgba(0,0,0,0.06);flex:1;text-align:center}.stat-item:last-child{border-right:none}.stat-num{font-family:'Tenor Sans',sans-serif;font-size:1.8rem;color:var(--dark);margin-bottom:4px;letter-spacing:-0.5px}.stat-num span{color:var(--red)}.stat-label{font-size:0.72rem;color:#aaa;letter-spacing:1px;text-transform:uppercase;font-weight:500}.featured{padding:80px 60px}.featured-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px}.featured-header h2{font-family:'Tenor Sans',sans-serif;font-size:clamp(28px,3.5vw,48px);letter-spacing:-0.5px}.view-more{font-size:0.78rem;font-weight:600;color:var(--red);text-decoration:none;letter-spacing:0.5px;border-bottom:1px solid var(--red);padding-bottom:2px}.listings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.listing-card{background:white;border:1px solid rgba(0,0,0,0.06);overflow:hidden;transition:all 0.25s;cursor:pointer}.listing-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.1);transform:translateY(-4px)}.listing-img{aspect-ratio:4/3;background:linear-gradient(160deg,#e8e0d8,#d8d0c8);display:flex;align-items:center;justify-content:center;font-family:'Tenor Sans',sans-serif;font-size:0.85rem;letter-spacing:2px;color:rgba(0,0,0,0.2);text-transform:uppercase;position:relative}.listing-badge{position:absolute;top:14px;left:14px;background:var(--red);color:white;font-size:0.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px}.listing-info{padding:24px}.listing-price{font-family:'Tenor Sans',sans-serif;font-size:1.4rem;color:var(--dark);margin-bottom:6px;letter-spacing:-0.5px}.listing-address{font-size:0.88rem;color:#555;margin-bottom:14px}.listing-specs{display:flex;gap:20px;font-size:0.78rem;color:#999;font-weight:500}.spec-item::after{content:'·';margin-left:20px}.spec-item:last-child::after{display:none}.agents-section{padding:0 60px 80px;background:var(--cream)}.agents-section h2{font-family:'Tenor Sans',sans-serif;font-size:clamp(28px,3.5vw,44px);margin-bottom:48px}.agents-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.agent-card{background:white;border:1px solid rgba(0,0,0,0.06);overflow:hidden;transition:all 0.25s}.agent-card:hover{box-shadow:0 8px 30px rgba(0,0,0,0.08)}.agent-img{aspect-ratio:1;background:linear-gradient(160deg,#e8e0d8,#d0c8c0);display:flex;align-items:center;justify-content:center;font-size:2rem}.agent-info{padding:20px}.agent-name{font-family:'Tenor Sans',sans-serif;font-size:1rem;margin-bottom:4px}.agent-title{font-size:0.78rem;color:var(--red);margin-bottom:8px;font-weight:500}.agent-stats{display:flex;gap:16px;font-size:0.72rem;color:#aaa}.testimonial-band{background:var(--red);padding:80px 60px;display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:center}.testimonial-band h2{font-family:'Tenor Sans',sans-serif;font-size:clamp(28px,3.5vw,48px);color:white;line-height:1.2}.testimonial-content blockquote{font-family:'Tenor Sans',sans-serif;font-size:1.25rem;color:rgba(255,255,255,0.85);line-height:1.65;font-style:italic;margin-bottom:24px}.testimonial-author{font-size:0.8rem;color:rgba(255,255,255,0.6);font-weight:500}.cta-section{padding:100px 60px;background:var(--dark);color:white;text-align:center}.cta-section h2{font-family:'Tenor Sans',sans-serif;font-size:clamp(32px,5vw,64px);margin-bottom:16px;letter-spacing:-0.5px}.cta-section p{color:rgba(255,255,255,0.5);max-width:440px;margin:0 auto 40px;line-height:1.75;font-weight:300}.cta-btns{display:flex;gap:12px;justify-content:center}footer{padding:40px 60px;border-top:1px solid rgba(255,255,255,0.08);background:var(--dark);display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:rgba(255,255,255,0.3)}.footer-logo{font-family:'Tenor Sans',sans-serif;color:rgba(255,255,255,0.7);letter-spacing:2px;text-transform:uppercase}.footer-logo span{color:var(--red)}</style></head><body><nav><div class="nav-logo">Meridian<span>.</span></div><ul class="nav-links"><li><a href="#">Buy</a></li><li><a href="#">Sell</a></li><li><a href="#">Rent</a></li><li><a href="#">Agents</a></li><li><a href="#">About</a></li></ul><div class="nav-cta"><button class="btn btn-outline">Sign In</button><button class="btn btn-red">List Property</button></div></nav><section class="hero"><div class="hero-left"><p class="hero-tag">Luxury Real Estate</p><h1>Find Your<br>Perfect Place<br>to Call Home.</h1><p>Curated luxury properties in New York's most coveted neighborhoods. Expert guidance from the first showing to the closing table.</p><div class="search-box"><select class="search-select"><option>Buy</option><option>Rent</option></select><input class="search-input" type="text" placeholder="Neighborhood, zip code, or address"><button class="search-btn">Search →</button></div></div><div class="hero-right"><div class="hero-img-wrap">Luxury Property</div></div></section><div class="stats-row"><div class="stat-item"><div class="stat-num">$<span>2.8</span>B</div><div class="stat-label">In Transactions</div></div><div class="stat-item"><div class="stat-num"><span>1,400</span>+</div><div class="stat-label">Properties Sold</div></div><div class="stat-item"><div class="stat-num"><span>98</span>%</div><div class="stat-label">Client Satisfaction</div></div><div class="stat-item"><div class="stat-num"><span>20</span>+</div><div class="stat-label">Years Experience</div></div></div><section class="featured"><div class="featured-header"><h2>Featured Listings</h2><a href="#" class="view-more">View All Properties →</a></div><div class="listings-grid"><div class="listing-card"><div class="listing-img"><span class="listing-badge">New</span>Property Photo</div><div class="listing-info"><p class="listing-price">$4,850,000</p><p class="listing-address">24 E 82nd Street, Upper East Side, NY</p><div class="listing-specs"><span class="spec-item">4 Bed</span><span class="spec-item">3.5 Bath</span><span class="spec-item">3,200 sq ft</span></div></div></div><div class="listing-card"><div class="listing-img" style="background:linear-gradient(160deg,#d8d8e8,#c8c8d8)"><span class="listing-badge">Exclusive</span>Property Photo</div><div class="listing-info"><p class="listing-price">$2,200,000</p><p class="listing-address">155 W 18th Street, Chelsea, NY</p><div class="listing-specs"><span class="spec-item">3 Bed</span><span class="spec-item">2 Bath</span><span class="spec-item">1,850 sq ft</span></div></div></div><div class="listing-card"><div class="listing-img" style="background:linear-gradient(160deg,#d8e8d8,#c8d8c8)">Property Photo</div><div class="listing-info"><p class="listing-price">$7,500,000</p><p class="listing-address">1 Central Park West, Manhattan, NY</p><div class="listing-specs"><span class="spec-item">5 Bed</span><span class="spec-item">4 Bath</span><span class="spec-item">4,800 sq ft</span></div></div></div></div></section><section class="agents-section"><h2>Our Top Agents</h2><div class="agents-grid"><div class="agent-card"><div class="agent-img">👩‍💼</div><div class="agent-info"><p class="agent-name">Elizabeth Harrow</p><p class="agent-title">Principal Broker</p><div class="agent-stats"><span>142 sales</span><span>$420M sold</span></div></div></div><div class="agent-card"><div class="agent-img">👨‍💼</div><div class="agent-info"><p class="agent-name">Daniel Park</p><p class="agent-title">Senior Agent</p><div class="agent-stats"><span>98 sales</span><span>$210M sold</span></div></div></div><div class="agent-card"><div class="agent-img">👩‍💼</div><div class="agent-info"><p class="agent-name">Sofia Castillo</p><p class="agent-title">Luxury Specialist</p><div class="agent-stats"><span>76 sales</span><span>$180M sold</span></div></div></div><div class="agent-card"><div class="agent-img">👨‍💼</div><div class="agent-info"><p class="agent-name">James Mitchell</p><p class="agent-title">Investment Advisor</p><div class="agent-stats"><span>64 sales</span><span>$155M sold</span></div></div></div></div></section><div class="testimonial-band"><h2>What Our Clients Say</h2><div class="testimonial-content"><blockquote>"The Meridian team found us our dream apartment in three weeks. Their market knowledge and negotiation skills saved us over $200,000 on the final price."</blockquote><p class="testimonial-author">— Michael & Sarah T., Tribeca, NY</p></div></div><section class="cta-section"><h2>Ready to Find<br>Your Next Home?</h2><p>Our agents are standing by to help you find the perfect property in New York City.</p><div class="cta-btns"><button class="btn btn-red" style="padding:14px 32px;font-size:0.9rem">Browse Listings</button><button class="btn" style="background:rgba(255,255,255,0.1);color:white;border:1.5px solid rgba(255,255,255,0.2);padding:14px 32px;font-size:0.9rem">Talk to an Agent</button></div></section><footer><div class="footer-logo">Meridian<span>.</span></div><span>© 2026 Meridian Realty. All rights reserved. Licensed Real Estate Broker.</span><span>Privacy · Terms · Fair Housing</span></footer></body></html>`
+  }
+];
+
+
+// ─────────────────────────────────────────────
+// CATEGORY MAPPING
+// ─────────────────────────────────────────────
+const categories = [
+  { id: 'agency', emoji: '\u{1F3A8}', name: 'Agency', desc: 'Creative & marketing agencies' },
+  { id: 'portfolio', emoji: '\u{1F5BC}', name: 'Portfolio', desc: 'Designers & creatives' },
+  { id: 'restaurant', emoji: '\u{1F374}', name: 'Restaurant', desc: 'Restaurants & food service' },
+  { id: 'saas', emoji: '\u{1F4BB}', name: 'SaaS / Tech', desc: 'Software & tech products' },
+  { id: 'ecommerce', emoji: '\u{1F6D2}', name: 'E-Commerce', desc: 'Online stores & products' },
+  { id: 'startup', emoji: '\u{1F680}', name: 'Startup', desc: 'Startups & product pages' },
+  { id: 'blog', emoji: '\u{1F4F0}', name: 'Blog', desc: 'Blogs & magazines' },
+  { id: 'consulting', emoji: '\u2696', name: 'Consulting', desc: 'Law firms & consultants' },
+  { id: 'fitness', emoji: '\u{1F4AA}', name: 'Fitness', desc: 'Gyms & fitness studios' },
+  { id: 'realestate', emoji: '\u{1F3E0}', name: 'Real Estate', desc: 'Property & real estate' }
+];
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+let currentView = 'landing';
+let selectedCategory = null;
+let businessName = '';
+let businessDesc = '';
+let currentTemplate = null;
+let currentHTML = '';
+let isEditing = false;
+
+// ─────────────────────────────────────────────
+// NAVIGATION
+// ─────────────────────────────────────────────
+function navigateTo(view, data) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const header = document.getElementById('mainHeader');
+  const nav = document.getElementById('headerNav');
+  const actions = document.getElementById('headerActions');
+
+  header.className = '';
+  header.style.display = '';
+
+  if (view === 'landing') {
+    document.getElementById('view-landing').classList.add('active');
+    nav.style.display = '';
+    actions.innerHTML = '<button class="btn btn-primary" onclick="navigateTo(\'onboarding\')">Get Started Free</button>';
+    document.body.classList.remove('editor-open');
+    showObScreen('obCategories');
+    selectedCategory = null;
+    window.scrollTo(0, 0);
+  }
+  else if (view === 'onboarding') {
+    document.getElementById('view-onboarding').classList.add('active');
+    header.className = 'header-onboarding';
+    nav.style.display = 'none';
+    actions.innerHTML = '<button class="btn" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.15)" onclick="navigateTo(\'landing\')">Back</button>';
+    document.body.classList.remove('editor-open');
+    window.scrollTo(0, 0);
+  }
+  else if (view === 'editor') {
+    document.getElementById('view-editor').classList.add('active');
+    header.style.display = 'none';
+    document.body.classList.add('editor-open');
+    if (data && data.templateId) {
+      loadEditor(data.templateId);
+    }
+  }
+  currentView = view;
+}
+
+// ─────────────────────────────────────────────
+// ONBOARDING
+// ─────────────────────────────────────────────
+function showObScreen(id) {
+  document.querySelectorAll('.ob-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderCategories() {
+  const grid = document.getElementById('categoryGrid');
+  grid.innerHTML = '';
+  categories.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'cat-card';
+    card.innerHTML = '<span class="emoji">' + c.emoji + '</span><h3>' + c.name + '</h3><p>' + c.desc + '</p>';
+    card.onclick = () => selectCategory(c.id);
+    grid.appendChild(card);
+  });
+}
+
+function selectCategory(id) {
+  selectedCategory = id;
+  showObScreen('obDetails');
+}
+
+function startGeneration() {
+  businessName = document.getElementById('bizName').value.trim();
+  businessDesc = document.getElementById('bizDesc').value.trim();
+  showObScreen('obGenerating');
+
+  const t = templates.find(t => t.id === selectedCategory);
+  if (t) {
+    document.getElementById('editorIframe').srcdoc = t.html;
+  }
+
+  const messages = [
+    'Analyzing your industry...',
+    'Designing page layout...',
+    'Adding content sections...',
+    'Optimizing for SEO...',
+    'Finalizing your website...'
+  ];
+
+  const progress = document.getElementById('genProgress');
+  const status = document.getElementById('genStatus');
+  let step = 0;
+
+  const interval = setInterval(() => {
+    step++;
+    if (step < messages.length) {
+      status.textContent = messages[step];
+    }
+    progress.style.width = Math.min(((step + 1) / messages.length) * 100, 100) + '%';
+
+    if (step >= messages.length - 1) {
+      clearInterval(interval);
+      setTimeout(() => {
+        navigateTo('editor', { templateId: selectedCategory });
+      }, 600);
+    }
+  }, 900);
+}
+
+// ─────────────────────────────────────────────
+// TEMPLATE STRIP
+// ─────────────────────────────────────────────
+function renderTemplateStrip() {
+  const strip = document.getElementById('templateStrip');
+  strip.innerHTML = '';
+  templates.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'strip-card';
+    card.onclick = () => navigateTo('onboarding');
+    card.innerHTML =
+      '<div class="strip-preview">' +
+        '<iframe srcdoc="' + t.html.replace(/"/g, '&quot;') + '" scrolling="no" tabindex="-1"></iframe>' +
+      '</div>' +
+      '<div class="strip-info">' +
+        '<div class="strip-cat">' + t.category + '</div>' +
+        '<div class="strip-name">' + t.name + '</div>' +
+      '</div>';
+    strip.appendChild(card);
+  });
+}
+
+// ─────────────────────────────────────────────
+// EDITOR
+// ─────────────────────────────────────────────
+function loadEditor(id) {
+  currentTemplate = templates.find(t => t.id === id);
+  if (!currentTemplate) return;
+  currentHTML = currentTemplate.html;
+
+  document.getElementById('editorTemplateName').textContent = currentTemplate.name;
+  document.getElementById('editorTemplateCat').textContent = '\u00b7 ' + currentTemplate.category;
+  document.getElementById('previewUrl').textContent = 'webgen.ai/' + currentTemplate.id;
+
+  document.getElementById('editorIframe').srcdoc = currentHTML;
+  document.getElementById('codeViewContent').textContent = currentHTML;
+  document.getElementById('editorLinesText').textContent = currentHTML.split('\n').length + ' lines';
+
+  let contextMsg = 'I\'ve loaded your <strong>' + currentTemplate.name + '</strong> template.';
+  if (businessName) contextMsg += ' Business: <strong>' + businessName + '</strong>.';
+  if (businessDesc) contextMsg += ' (' + businessDesc + ')';
+  contextMsg += ' Tell me what to change!';
+
+  document.getElementById('aiMessages').innerHTML =
+    '<div class="ai-msg bot">' +
+      '<div class="ai-msg-avatar">AI</div>' +
+      '<div class="ai-msg-bubble">' + contextMsg + '</div>' +
+    '</div>';
+
+  switchPTab('preview');
+  document.getElementById('editorStatusDot').className = 'status-dot';
+  document.getElementById('editorStatusText').textContent = 'Ready to edit';
+}
+
+function switchPTab(tab) {
+  var iframe = document.getElementById('editorIframe');
+  var code = document.getElementById('codeView');
+  document.getElementById('ptabPreview').className = 'ptab' + (tab === 'preview' ? ' active' : '');
+  document.getElementById('ptabCode').className = 'ptab' + (tab === 'code' ? ' active' : '');
+  if (tab === 'preview') {
+    iframe.style.display = 'block';
+    code.classList.remove('show');
+  } else {
+    iframe.style.display = 'none';
+    code.classList.add('show');
+  }
+}
+
+function downloadCurrent() {
+  if (!currentHTML) return;
+  var blob = new Blob([currentHTML], { type: 'text/html' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (currentTemplate ? currentTemplate.id : 'website') + '.html';
+  a.click();
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 80) + 'px';
+}
+
+function handleAiKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendEdit(); }
+}
+
+function quickEdit(text) {
+  document.getElementById('aiInput').value = text;
+  sendEdit();
+}
+
+function addAiMsg(role, text) {
+  var container = document.getElementById('aiMessages');
+  var div = document.createElement('div');
+  div.className = 'ai-msg ' + role;
+  div.innerHTML =
+    '<div class="ai-msg-avatar">' + (role === 'bot' ? 'AI' : 'You') + '</div>' +
+    '<div class="ai-msg-bubble">' + text + '</div>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function showAiTyping(show) {
+  document.getElementById('aiTyping').classList.toggle('show', show);
+  document.getElementById('aiMessages').scrollTop = 9999;
+}
+
+function delay(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
+
+async function sendEdit() {
+  if (isEditing || !currentTemplate) return;
+  var input = document.getElementById('aiInput');
+  var text = input.value.trim();
+  if (!text) return;
+
+  addAiMsg('user', text);
+  input.value = '';
+  input.style.height = 'auto';
+  isEditing = true;
+  document.getElementById('aiSendBtn').disabled = true;
+  showAiTyping(true);
+
+  var contextInfo = '';
+  if (businessName) contextInfo += ' The business is called "' + businessName + '".';
+  if (businessDesc) contextInfo += ' Description: "' + businessDesc + '".';
+
+  await delay(400);
+  showAiTyping(false);
+  document.getElementById('buildingVeil').classList.add('show');
+  document.getElementById('editorStatusDot').className = 'status-dot busy';
+  document.getElementById('editorStatusText').textContent = 'Updating...';
+
+  try {
+    var response = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        prompt: 'You are editing an existing HTML website.' + contextInfo + ' Here is the current HTML:\n\n' + currentHTML + '\n\nThe user wants to make this change: "' + text + '"\n\nReturn the COMPLETE updated HTML file with the requested changes applied. Output ONLY raw HTML, no markdown, no explanation.'
+      })
+    });
+
+    var data = await response.json();
+    if (data.error) throw new Error(data.error);
+    if (data.type === 'not_website') throw new Error('Unexpected response');
+
+    currentHTML = data.html;
+    document.getElementById('editorIframe').srcdoc = currentHTML;
+    document.getElementById('codeViewContent').textContent = currentHTML;
+    document.getElementById('editorLinesText').textContent = currentHTML.split('\n').length + ' lines';
+    document.getElementById('buildingVeil').classList.remove('show');
+    document.getElementById('editorStatusDot').className = 'status-dot';
+    document.getElementById('editorStatusText').textContent = 'Updated';
+    addAiMsg('bot', 'Done! I\'ve applied your changes. Want to tweak anything else?');
+
+  } catch (err) {
+    document.getElementById('buildingVeil').classList.remove('show');
+    document.getElementById('editorStatusDot').className = 'status-dot';
+    document.getElementById('editorStatusText').textContent = 'Error';
+    addAiMsg('bot', 'Couldn\'t apply that change. Make sure your server is running, then try again.');
+  }
+
+  isEditing = false;
+  document.getElementById('aiSendBtn').disabled = false;
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+renderCategories();
+renderTemplateStrip();
+</script>
+</body>
+</html>
